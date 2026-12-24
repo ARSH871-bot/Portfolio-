@@ -126,12 +126,22 @@ jobs.push(
     equal([await sign(t, 'tenants'), await t.evaluate(rows)], [['stop', 'Contained.'], 2], 'restricted');
   }),
   test('the opening plays once and stops when a visitor takes over', async () => {
-    const [watch, grab] = await Promise.all([chrome.open(home, { reduce: false }), chrome.open(home, { reduce: false })]);
-    equal(await sign(watch, 'checkout'), ['go', 'Go ahead.'], 'starts fair');
-    await grab.evaluate(`document.querySelector('[type=range]').focus()`);
-    await new Promise(r => setTimeout(r, 3500));
-    equal(await sign(watch, 'checkout'), ['stop', 'Nice try.'], 'ends caught');
-    equal(await sign(grab, 'checkout'), ['go', 'Go ahead.'], 'left alone');
+    // Records every change from the start, so a slow computer can't miss one.
+    const record = `document.addEventListener('DOMContentLoaded', () => {
+      const s = document.querySelector('[data-demo=checkout]');
+      window.seen = [s.dataset.state];
+      new MutationObserver(() => seen.at(-1) !== s.dataset.state && seen.push(s.dataset.state)).observe(s, { attributeFilter: ['data-state'] });
+    });`;
+    const grabSlider = `document.addEventListener('DOMContentLoaded', () => document.querySelector('[type=range]').focus());`;
+    const [watch, grab] = await Promise.all([
+      chrome.open(home, { reduce: false, before: record }),
+      chrome.open(home, { reduce: false, before: record + grabSlider }),
+    ]);
+    const finished = `new Promise(done => { const t = setInterval(() => { if (document.querySelector('[type=range]').value === '1') { clearInterval(t); done(true); } }, 50); setTimeout(() => done(false), 10000); })`;
+    equal(await watch.evaluate(finished), true, 'finishes');
+    await new Promise(r => setTimeout(r, 1500));
+    equal(await watch.evaluate('seen'), ['go', 'stop'], 'plays once');
+    equal(await grab.evaluate('seen'), ['go'], 'left alone');
   }),
   test('an empty form explains each problem and moves to the first', async () => {
     const t = await chrome.open(home);
