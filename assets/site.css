@@ -1,0 +1,112 @@
+@font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --ground:#fafcfb;--ink:#10221c;--soft:#48594f;--line:#c9d5cf;
+  --link:#0a5c45;--action:#0a5c45;--on-action:#fff;--error:#a3231a;
+  --sign:#0a5c45;--marker:#ffc629;--sky:#a9d8f7;
+}
+@media(prefers-color-scheme:dark){:root{
+  --ground:#0d1714;--ink:#e8efec;--soft:#a9bab2;--line:#2c3d36;
+  --link:#7fd6b5;--action:#7fd6b5;--on-action:#0d1714;--error:#ffa79f;
+}}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 1.0625rem/1.6 Overpass,system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:2px}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+h2{font-size:1.75rem;font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+.wrap{max-width:72rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3rem)}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:2;background:var(--action);color:var(--on-action);padding:.75rem 1rem}
+.skip:focus{top:1rem}
+
+.top{display:flex;flex-wrap:wrap;gap:.25rem 2rem;align-items:center;justify-content:space-between;padding-block:1.25rem}
+.top a{display:inline-block;padding-block:.6rem;text-decoration:none;color:var(--ink)}
+.top a:hover{text-decoration:underline}
+.top .home{font-weight:800}
+.top ul{display:flex;flex-wrap:wrap;gap:0 1.5rem;list-style:none}
+
+.intro{padding-block:clamp(2rem,4vw,3.25rem) clamp(2.25rem,4vw,3rem)}
+.intro h1{font-size:clamp(2.4rem,6.6vw,4.75rem);font-weight:850;letter-spacing:-.035em;line-height:1.02;max-width:23ch}
+.keep{white-space:nowrap}
+.intro p{max-width:38rem;font-size:1.2rem;margin-top:1.5rem}
+.intro p+p{margin-top:.75rem;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.button{display:inline-block;font:700 1.0625rem/1.2 Overpass,system-ui,sans-serif;padding:.95rem 1.4rem .85rem;border:2px solid var(--action);border-radius:.4rem;background:var(--action);color:var(--on-action);text-decoration:none;cursor:pointer}
+.button.plain{background:none;color:var(--link)}
+.button:hover{text-decoration:underline;text-decoration-thickness:2px}
+.button:disabled{opacity:.65;cursor:progress}
+
+/* The roster borrows its look from New Zealand motorway signs. */
+.roster{background:var(--sign);color:#fff;border-radius:1.1rem;padding:.55rem}
+.roster>div{border:3px solid #fff;border-radius:.75rem;padding:clamp(1.25rem,3vw,2.25rem)}
+.roster h2{font-size:clamp(1.4rem,3vw,1.9rem)}
+.roster ol{list-style:none;margin-top:1.5rem;display:grid;gap:1.1rem}
+.roster li{display:grid;grid-template-columns:19rem 1fr;gap:.4rem 1.5rem;align-items:center}
+.roster b{display:block;font-weight:800;line-height:1.25}
+.roster li span{font-size:1rem;line-height:1.35}
+.track{position:relative;height:2rem;background:linear-gradient(#ffffff59,#ffffff59) center/100% 2px no-repeat}
+.bar{position:absolute;inset-block:0;border-radius:.25rem;background:var(--marker);transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.2,1) backwards}
+.bar.study{background:#fff}.bar.software{background:var(--sky)}
+li:nth-child(2) .bar{animation-delay:.12s}li:nth-child(3) .bar{animation-delay:.24s}li:nth-child(4) .bar{animation-delay:.36s}li:nth-child(5) .bar{animation-delay:.48s}
+@keyframes grow{from{transform:scaleX(0)}}
+.years{display:grid;grid-template-columns:19rem 1fr;gap:1.5rem;margin-top:.6rem}
+.years div{position:relative;grid-column:2;height:1.6rem}
+.years span{position:absolute;padding-left:.35rem;border-left:2px solid #fff;font-size:1rem;line-height:1.5}
+
+.band{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2rem 3rem;padding-block:clamp(3.5rem,7vw,6rem) 0}
+.stack>*+*{margin-top:clamp(2.75rem,5vw,4rem)}
+.soft{color:var(--soft)}
+.project p,.project li,.job li,.prose p,.prose li{max-width:40rem}
+.project .role{margin-top:.35rem;color:var(--soft)}
+.project .role+p{margin-top:.9rem;font-size:1.15rem;line-height:1.5}
+.project img{display:block;width:100%;height:auto;margin-top:1.5rem;border:1px solid var(--line);border-radius:.4rem}
+.ticks{margin-top:.9rem;padding-left:1.2rem}
+.ticks li+li{margin-top:.4rem}
+.ticks li::marker{color:var(--link)}
+.project .stack-list{margin-top:.9rem;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:.75rem;align-items:baseline}
+.links a{font-weight:700;padding-block:.4rem}
+.more{list-style:none;display:grid;gap:1.25rem;margin-top:1.25rem}
+.more a{font-weight:700}
+.more p{max-width:40rem}
+.job h3{font-size:1.25rem}
+.job p{color:var(--soft);margin-top:.25rem}
+.job .note{color:inherit;margin-top:.75rem;max-width:40rem}
+.skills{display:grid;gap:1.1rem}
+.skills div{display:grid;grid-template-columns:11rem 1fr;gap:.1rem 1.5rem}
+.skills dt{font-weight:800}
+
+form{display:grid;gap:1.1rem;max-width:36rem;margin-top:1.75rem}
+form[hidden]{display:none}
+label{display:block;font-weight:700;margin-bottom:.35rem}
+input,textarea{width:100%;font:inherit;color:inherit;background:transparent;border:2px solid var(--soft);border-radius:.4rem;padding:.7rem .85rem .6rem}
+textarea{min-height:9rem;resize:vertical}
+[aria-invalid=true]{border-color:var(--error)}
+.error{color:var(--error);font-weight:600;margin-top:.35rem}
+.error:empty,.result:empty{display:none}
+.result{font-weight:700}
+.trap{position:absolute;left:-999rem}
+
+footer{margin-top:clamp(4rem,8vw,7rem);border-top:1px solid var(--line);padding-block:1.75rem;color:var(--soft)}
+.prose{padding-top:clamp(2rem,5vw,4rem);max-width:46rem}
+.prose h1{font-size:clamp(2.1rem,5.2vw,3.5rem);font-weight:850;letter-spacing:-.03em;line-height:1.05}
+.prose h1+p{margin-top:1rem}
+.prose section{margin-top:3rem}
+.prose h2+*,.prose p+*{margin-top:.9rem}
+.prose img{display:block;width:100%;height:auto;margin-top:2rem;border:1px solid var(--line);border-radius:.4rem}
+.prose ol,.prose ul{padding-left:1.4rem}
+.prose li+li{margin-top:.5rem}
+.prose .actions{margin-top:3rem}
+
+@media(max-width:52rem){
+  .band{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  .roster li,.years{grid-template-columns:minmax(0,1fr)}
+  .years div{grid-column:1}
+  .skills div{grid-template-columns:1fr}
+}
+@media(max-width:26rem){.years span{font-size:.875rem;padding-left:.2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{animation:none}}

@@ -1,0 +1,393 @@
+{
+  "updated": "2026-12-24",
+  "url": "https://arsh871-bot.github.io/Portfolio-/",
+  "person": {
+    "name": "Arsh Vhora",
+    "cvName": "Mohammad Arsh Vhora",
+    "jobTitle": "Junior full-stack and cloud developer",
+    "city": "Auckland, New Zealand",
+    "email": "vhoraarsh91@gmail.com",
+    "github": "https://github.com/ARSH871-bot",
+    "linkedin": "https://www.linkedin.com/in/arsh-vhora-4b8226312"
+  },
+  "headline": "I'm Arsh, a junior full-stack and cloud developer in Auckland.",
+  "intro": "I build web apps with React, TypeScript and Python. I finished a Bachelor of Information Technology with Distinction in December 2026, and I'm a Microsoft-certified Azure Solutions Architect.",
+  "lookingFor": "I'm looking for a junior developer or cloud role in Auckland, and I'm open to full-time, part-time or contract work.",
+  "workRights": "I'm on a New Zealand Post Study Work Visa and can work full-time.",
+  "searchDescription": "Arsh Vhora is a junior full-stack and cloud developer in Auckland, New Zealand, with a Bachelor of IT (Distinction) and Azure Solutions Architect Expert certification.",
+  "contactNote": "AI Sentinels and Fairweb both wrote letters about my internships. Ask me for a copy.",
+  "cvSummary": "Junior full-stack and cloud developer with a Bachelor of Information Technology (Distinction) and the Azure Solutions Architect Expert certification. Interned at AI Sentinels and Fairweb, working with React, TypeScript, Python, AWS and SEO. Looking for a junior developer or cloud role in Auckland: full-time, part-time or contract.",
+  "form": {
+    "serviceId": "service_gt9oocb",
+    "templateId": "template_gz93azq",
+    "publicKey": "eQekh4nYFvU2XDxXg"
+  },
+  "experience": [
+    {
+      "role": "Website development and optimization intern",
+      "org": "Fairweb",
+      "place": "120 hours in total",
+      "start": "2026-08",
+      "end": "2026-11",
+      "kind": "software",
+      "points": [
+        "Reviewed website content and found ways to improve its on-page SEO.",
+        "Helped with website updates.",
+        "Helped set up online business listings, so local customers could find businesses in search."
+      ]
+    },
+    {
+      "role": "Software engineering intern",
+      "org": "AI Sentinels",
+      "place": "Auckland",
+      "start": "2025-12",
+      "end": "2026-06",
+      "kind": "software",
+      "points": [
+        "Built parts of the product's front end in React 19 and Next.js with TypeScript, including live data and charts.",
+        "Worked on Python and FastAPI services that check text, images and audio for signs of AI generation, using AWS Bedrock, Hugging Face and OpenAI.",
+        "Collected and processed data on AWS EC2 and stored it in S3 as Parquet files.",
+        "Packaged features with Docker and deployed them to the live product.",
+        "Worked in a shared Git workflow where teammates reviewed each other's code."
+      ]
+    },
+    {
+      "role": "Shift manager",
+      "org": "McDonald's Balmoral",
+      "place": "Auckland",
+      "start": "2024-04",
+      "end": null,
+      "kind": "work",
+      "points": [
+        "Run shifts of 8 to 12 crew through the busiest periods.",
+        "Trained more than 10 new crew members.",
+        "Keep quality, service and cleanliness at audit standard."
+      ]
+    },
+    {
+      "role": "Front-end development intern",
+      "org": "TechnoGuide Infosoft",
+      "place": "Anand, India",
+      "start": "2022-04",
+      "end": "2023-08",
+      "kind": "software",
+      "points": [
+        "Delivered more than 8 client websites in HTML and CSS over 16 months.",
+        "Turned Figma designs into responsive pages for desktop and mobile."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor of Information Technology with Distinction",
+      "org": "Otago Polytechnic Auckland International Campus",
+      "short": "Otago Polytechnic",
+      "start": "2024-02",
+      "end": "2026-12",
+      "onRoster": true,
+      "rosterTitle": "Bachelor of Information Technology",
+      "note": "A+ in Artificial Intelligence and Data Science, Internet of Things and Cloud Computing, and Embedded Systems. A in Cybersecurity."
+    },
+    {
+      "title": "Senior Secondary, 12th Grade",
+      "org": "Knowledge Highschool, Anand, India",
+      "start": "2021-01",
+      "end": "2022-03",
+      "onRoster": false
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Azure Solutions Architect Expert",
+      "issuer": "Microsoft",
+      "detail": "exam AZ-305",
+      "earned": "2026-10",
+      "expires": "2027-10-18"
+    },
+    {
+      "title": "Azure Administrator Associate",
+      "issuer": "Microsoft",
+      "detail": "exam AZ-104",
+      "earned": "2026-10",
+      "expires": "2027-10-18"
+    },
+    {
+      "title": "Azure Fundamentals",
+      "issuer": "Microsoft",
+      "detail": "exam AZ-900",
+      "earned": "2026-06"
+    },
+    {
+      "title": "AEO Fundamentals",
+      "issuer": "HubSpot Academy",
+      "detail": "getting content found by AI search",
+      "earned": "2026-11",
+      "expires": "2028-12-11"
+    }
+  ],
+  "projects": [
+    {
+      "id": "preloved",
+      "title": "Preloved",
+      "role": "Team project. I made most of the commits.",
+      "summary": "A second-hand marketplace with separate views for buyers, sellers and admins. The demo is live. Payments run in PayPal's test mode, so no real money moves.",
+      "points": [
+        "The server checks the cart and price before any payment, so nobody can change what they pay from the browser.",
+        "More than 200 tests check who can read and write each part of the database.",
+        "Automated accessibility checks cover the home, sign-in, sign-up and product pages."
+      ],
+      "stack": [
+        "React 19",
+        "Firebase",
+        "AWS Lambda",
+        "Node.js",
+        "PayPal API"
+      ],
+      "links": [
+        {
+          "label": "Open the live demo",
+          "url": "https://preloved-54326.web.app"
+        }
+      ],
+      "codeNote": "The code is private for now.",
+      "image": {
+        "src": "assets/preloved.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "Preloved home page, with a search bar, product categories and buttons to browse listings or start selling."
+      },
+      "caseStudy": {
+        "file": "preloved-case-study.html",
+        "title": "Preloved: a marketplace that doesn't trust the browser",
+        "description": "How Preloved keeps prices, payments and user data safe with server-side checks, database rules and signed payment messages.",
+        "sections": [
+          {
+            "heading": "What it is",
+            "text": [
+              "Preloved is a second-hand marketplace built by a student team at Otago Polytechnic. Buyers browse and order, sellers list items and send them out, and admins moderate. I made most of the commits.",
+              "It runs as a live demo. It has never handled real money and isn't open for business."
+            ]
+          },
+          {
+            "heading": "How a payment works",
+            "text": [
+              "Anyone can edit what their browser sends. So the browser is never trusted with a price, and it can't write an order."
+            ],
+            "steps": [
+              "The buyer checks out. The browser sends the cart and a sign-in token.",
+              "An AWS Lambda function checks the token, the stock and the price.",
+              "It creates the PayPal order, and the buyer approves it.",
+              "The function takes the payment and writes the order to the database itself.",
+              "PayPal sends a signed message to confirm. The signature is checked, and repeats are ignored."
+            ]
+          },
+          {
+            "heading": "Who can see what",
+            "text": [
+              "Hiding a button isn't access control. The database rules have to say no as well.",
+              "Each user has a role, and the Firestore rules read it on every request. More than 200 automated tests try allowed and forbidden reads and writes against those rules, and 32 more cover file uploads."
+            ]
+          },
+          {
+            "heading": "Accessibility",
+            "text": [
+              "Automated axe checks cover the home, sign-in, sign-up and product pages. They skip colour contrast, and they don't replace testing with people who use assistive technology."
+            ]
+          },
+          {
+            "heading": "What it doesn't do yet",
+            "text": [
+              "These are the gaps between a good demo and a real marketplace."
+            ],
+            "list": [
+              "Take live payments",
+              "Pay sellers out",
+              "Handle partial refunds or disputes",
+              "Block unverified apps from calling the database, which is monitored but not enforced"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "netwise",
+      "title": "Netwise",
+      "role": "Team of four. I own access-control analysis and the shared pipeline, and I'm Scrum Master.",
+      "summary": "Reads router and firewall config files offline, finds security mistakes, and explains them in plain English. Still in development.",
+      "points": [
+        "Every finding links to the evidence behind it.",
+        "The explanations come from a language model running on the same machine, so configs never leave it.",
+        "When a check can't run, Netwise says so instead of showing a pass."
+      ],
+      "stack": [
+        "Python",
+        "Batfish",
+        "Ollama"
+      ],
+      "links": [
+        {
+          "label": "Read the code",
+          "url": "https://github.com/ARSH871-bot/Netwise"
+        }
+      ],
+      "image": {
+        "src": "assets/netwise.webp",
+        "width": 860,
+        "height": 538,
+        "alt": "Netwise scan results showing 5 problems found, 0 checks passed and 1 check that could not run."
+      }
+    },
+    {
+      "id": "quizforge",
+      "title": "QuizForge",
+      "role": "Solo project.",
+      "summary": "A quiz engine where players enter a tournament in their own time and the results feed a leaderboard. Not launched yet.",
+      "points": [
+        "PostgreSQL itself keeps each customer's data apart, so a mistake in the app code can't leak it.",
+        "The REST API is documented and comes with a TypeScript SDK."
+      ],
+      "stack": [
+        "Java 21",
+        "Spring Boot",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "links": [
+        {
+          "label": "Read the code",
+          "url": "https://github.com/ARSH871-bot/QuizForge"
+        }
+      ]
+    },
+    {
+      "id": "cp-ryzen",
+      "title": "CP Ryzen",
+      "role": "Team project. I made most of the commits.",
+      "summary": "A Windows desktop app for managing customers, orders and shipments.",
+      "points": [
+        "Passwords are hashed with PBKDF2 at 100,000 rounds, so the database never holds the real ones.",
+        "xUnit tests run on every pull request to the main branch."
+      ],
+      "stack": [
+        "C#",
+        ".NET Framework",
+        "Windows Forms",
+        "MySQL"
+      ],
+      "links": [],
+      "codeNote": "The code is private for now.",
+      "caseStudy": {
+        "file": "cpryzen-case-study.html",
+        "title": "CP Ryzen: shipping software for the desktop",
+        "description": "How CP Ryzen, a C# and MySQL desktop app for shipping, handles sign-in, testing and build costs, and what is still unfinished.",
+        "sections": [
+          {
+            "heading": "What it is",
+            "text": [
+              "CP Ryzen is a Windows desktop app for a shipping business. Staff use it to manage customers, orders and shipments. It's written in C# with Windows Forms and stores its data in MySQL.",
+              "I made most of the commits, with contributions from two teammates."
+            ]
+          },
+          {
+            "heading": "Keeping screens and data apart",
+            "text": [
+              "The database code sits in its own classes, away from the forms. The main ones have interfaces, so the logic around them can be tested with stand-in data and no database. The tests use xUnit and Moq."
+            ]
+          },
+          {
+            "heading": "Signing in",
+            "text": [
+              "Passwords are hashed with PBKDF2 at 100,000 rounds. That makes a stolen password list slow and expensive to crack."
+            ]
+          },
+          {
+            "heading": "Spending less on builds",
+            "text": [
+              "The build used to run too often. I merged two jobs into one and limited it to pull requests and pushes on the main branch. Build time fell from about 100 minutes a month to about 10."
+            ]
+          },
+          {
+            "heading": "What's unfinished",
+            "text": [
+              "Three things need work before a business could rely on it."
+            ],
+            "list": [
+              "Two-factor sign-in, single sign-on and sign-in limits. The code is written, but the sign-in screen doesn't use it yet.",
+              "SAML signature checks, which single sign-on needs to be safe.",
+              "Licence checks on a server. Today they run only on the user's machine."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "moreProjects": [
+    {
+      "title": "EKS policy platform",
+      "url": "https://github.com/ARSH871-bot/eks-kyverno-policy-as-code",
+      "text": "Terraform, Argo CD and Kyverno on Amazon EKS. Containers that don't declare their CPU and memory needs are rejected before they run."
+    },
+    {
+      "title": "Delivery platform for the OpenTelemetry shop",
+      "url": "https://github.com/ARSH871-bot/devopsbyarsh-shop",
+      "text": "The shop is an open-source demo by other people. The build pipeline, Kubernetes setup and image signing around it are mine."
+    },
+    {
+      "title": "RepairTrack",
+      "url": "https://github.com/ARSH871-bot/RepairTrack",
+      "text": "Coursework: a repair tracker in React and TypeScript that still shows a customer's status offline."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Java",
+        "C#",
+        "SQL",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "group": "Frameworks",
+      "items": [
+        "React",
+        "Next.js",
+        "FastAPI",
+        "Spring Boot",
+        "Node.js",
+        "Bootstrap",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "group": "Cloud and data",
+      "items": [
+        "Azure",
+        "AWS",
+        "Firebase",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "PostgreSQL",
+        "MySQL"
+      ]
+    },
+    {
+      "group": "Ways of working",
+      "items": [
+        "Automated testing (Jest, Playwright, xUnit)",
+        "GitHub Actions",
+        "Code review",
+        "Scrum and Kanban",
+        "Figma",
+        "On-page and local SEO"
+      ]
+    }
+  ],
+  "cvReferences": "A reference from Fairweb, and completion letters from AI Sentinels and TechnoGuide Infosoft, are available on request."
+}

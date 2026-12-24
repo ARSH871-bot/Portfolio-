@@ -14,3 +14,7 @@ Thumbs.db
 
 # Node
 node_modules/
+
+# Generated
+_site/
+.render/
