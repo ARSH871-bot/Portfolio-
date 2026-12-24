@@ -12,7 +12,7 @@ The site, the CV and the social preview image are all generated from one file: [
 2. Edit `content/site.json`, and set `updated` to today's date.
 3. Run `npm run ready`. It rebuilds everything and tests it.
 4. Commit, push the branch and open a pull request.
-5. When the `test` check passes, merge. GitHub publishes the site and deletes the branch.
+5. When the `test` and `browsers` checks pass, merge. GitHub publishes the site and deletes the branch.
 
 On github.com, editing `content/site.json` offers to create the branch and pull request for you.
 
@@ -38,6 +38,7 @@ You need Node 22 or later, and Chrome or Edge. Run `npm install` once.
 | Command | What it does |
 | --- | --- |
 | `npm run ready` | Build, then test |
+| `npm run test:browsers` | Play the site in Safari's engine, Firefox and Chrome, and check what is really drawn. Run `npx playwright install webkit firefox` once first |
 | `npm run preview` | Open the built site on your computer |
 | `npm run test:links` | Check that links to other websites still work |
 | `npm run build:email` | Rebuild the contact email and commit the result. Then paste it into the EmailJS template yourself |
