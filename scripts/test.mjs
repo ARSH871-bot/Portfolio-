@@ -159,6 +159,29 @@ jobs.push(
     const r = await t.evaluate(fill + send);
     equal([r.message, r.disabled, r.result.includes(site.person.email)], ['Hello Arsh', false, true]);
   }),
+  test('the first screen shows the whole opening scene', async () => {
+    const t = await chrome.open(home);
+    equal(await t.evaluate(`document.querySelector('.hero .road').getBoundingClientRect().bottom <= innerHeight`), true);
+  }),
+  test('drawings never sit behind text', async () => {
+    // How far down each drawing its tallest part starts.
+    const tops = { harbour: .56, shops: .44, bridge: .37, port: .34, villas: .43 };
+    for (const width of [960, 1280, 1920, 2560]) {
+      const t = await chrome.open(home, { width, height: 900 });
+      equal(await t.evaluate(`[...document.querySelectorAll('.hero,.project')].filter(s => {
+        const words = [...s.querySelector('.words').children].at(-1).getBoundingClientRect(), art = s.querySelector('.scene'), scene = art.getBoundingClientRect();
+        return words.bottom > scene.top + scene.height * ${JSON.stringify(tops)}[art.classList[1]];
+      }).map(s => s.id || 'hero')`), [], `at ${width}px`);
+    }
+  }),
+  test('the ute drives as you scroll, and stays parked for reduced motion', async () => {
+    const at = `document.querySelector('.hero .ute').getBoundingClientRect().left`;
+    const down = `document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 400); new Promise(r => setTimeout(r, 300))`;
+    const [moving, still] = await Promise.all([chrome.open(home, { reduce: false }), chrome.open(home)]);
+    const before = [await moving.evaluate(at), await still.evaluate(at)];
+    await moving.evaluate(down); await still.evaluate(down);
+    equal([await moving.evaluate(at) > before[0] + 50, await still.evaluate(at) === before[1]], [true, true]);
+  }),
   test('reduced motion turns movement off', async () => {
     const t = await chrome.open(home);
     equal(await t.evaluate(`getComputedStyle(document.querySelector('.paddle')).transitionDuration`), '0s');
