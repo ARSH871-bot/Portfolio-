@@ -21,10 +21,11 @@ Keep each commit to one change, and say what it does: `feat:` for something visi
 | To change | Edit |
 | --- | --- |
 | A job | `experience`. Use `"end": null` while you still work there |
-| A project | `projects`. Remove `codeNote` and add a link once its code is public |
-| Study | `education`. `onRoster` puts it on the timeline |
+| A project | `projects`. `featured` puts it in the main section, `demo` gives it a sign, and `points` appear on the CV |
+| Study | `education`, newest first |
 | A certification | `certifications`. Add a public share link as `url`. The tests warn you 180 days before `expires` |
 | What you're looking for | `lookingFor`, `workRights`, `contactNote` and `cvSummary` |
+| What a sign says or does | `scripts/demos.mjs` for the words, `assets/site.js` for the behaviour. Keep them true to the real project |
 | Web address | `url`. Links, the sitemap and the 404 page follow it |
 
 This repository is public. Never commit certificates, transcripts, letters, ID numbers, or a phone number or home address.
