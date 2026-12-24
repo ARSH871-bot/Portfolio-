@@ -54,6 +54,7 @@ const server = await serve(dir, base), chrome = await launch();
 const home = server.origin + base;
 const fill = `for (const [n, v] of [['from_name', 'Jane Smith'], ['reply_to', 'jane@company.co.nz'], ['message', 'Hello Arsh']]) document.forms[0].elements[n].value = v;`;
 const send = `document.forms[0].requestSubmit(); new Promise(r => { const t = setInterval(() => { if (document.querySelector('.result').textContent) { clearInterval(t); r(); } }, 30); setTimeout(r, 5000); }).then(() => ({ result: document.querySelector('.result').textContent, message: document.forms[0].elements.message.value, disabled: document.forms[0].querySelector('button').disabled }))`;
+const sign = (t, name) => t.evaluate(`(s => [s.dataset.state, s.querySelector('.verdict b').textContent])(document.querySelector('[data-demo=${name}]'))`);
 const jobs = [];
 for (const page of PAGES) for (const dark of [false, true]) jobs.push(test(`${page} ${dark ? 'dark' : 'light'}: accessible, no errors, nothing loaded from other sites`, async () => {
   const t = await chrome.open(home + page, { dark });
@@ -64,7 +65,7 @@ for (const page of PAGES) for (const dark of [false, true]) jobs.push(test(`${pa
 }));
 for (const page of PAGES) for (const width of [320, 375, 768, 1280]) jobs.push(test(`${page} fits a ${width}px screen`, async () => {
   const t = await chrome.open(home + page, { width, height: 800, mobile: width < 700 });
-  equal(await t.evaluate(`({ layout: innerWidth, page: document.documentElement.scrollWidth <= innerWidth, hiddenLinks: [...document.querySelectorAll('a:not(.skip),button')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || !r.width; }).length })`), { layout: width, page: true, hiddenLinks: 0 }, 'layout');
+  equal(await t.evaluate(`({ layout: innerWidth, page: document.documentElement.scrollWidth <= innerWidth, hiddenLinks: [...document.querySelectorAll('a:not(.skip),button')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || !r.width; }).length, overlap: document.querySelector('.top').getBoundingClientRect().bottom > document.querySelector('h1').getBoundingClientRect().top })`), { layout: width, page: true, hiddenLinks: 0, overlap: false }, 'layout');
 }));
 jobs.push(
   test('missing addresses show a styled 404 page that links home', async () => {
@@ -72,11 +73,11 @@ jobs.push(
     equal(await t.evaluate(`getComputedStyle(document.body).fontFamily.split(',')[0]`), 'Overpass', 'font');
     equal((await fetch(await t.evaluate(`document.querySelector('.button').href`))).status, 200, 'home link');
   }),
-  test('the keyboard reaches every link and Enter opens it', async () => {
+  test('the keyboard reaches every control and Enter opens links', async () => {
     const t = await chrome.open(home);
     await t.press('Tab', 9);
     equal(await t.evaluate('document.activeElement.className'), 'skip', 'first stop');
-    const total = await t.evaluate(`[...document.querySelectorAll('a,button,input:not([tabindex="-1"]),textarea')].length`);
+    const total = await t.evaluate(`[...document.querySelectorAll('a,button:enabled,input:not([tabindex="-1"]):not([type=radio]:not(:checked)),textarea')].length`);
     const seen = new Set();
     for (let i = 0; i < total; i++) {
       seen.add(await t.evaluate(`[...document.querySelectorAll('*')].indexOf(document.activeElement)`));
@@ -87,6 +88,50 @@ jobs.push(
     await t.press('Enter', 13, '\r');
     await new Promise(r => setTimeout(r, 700));
     equal(await t.evaluate('location.pathname'), base + PAGES[1], 'opened');
+  }),
+  test('checkout sign: only the real price gets through', async () => {
+    const t = await chrome.open(home);
+    equal(await sign(t, 'checkout'), ['stop', 'Nice try.'], 'at $1');
+    await t.evaluate(`document.querySelector('[type=range]').focus()`);
+    await t.press('End', 35);
+    equal(await sign(t, 'checkout'), ['go', 'Go ahead.'], 'at $120');
+    await t.press('ArrowLeft', 37);
+    equal(await sign(t, 'checkout'), ['stop', 'Nice try.'], 'at $119');
+  }),
+  test('firewall sign: the first matching rule decides, in every order', async () => {
+    const t = await chrome.open(home);
+    const click = rule => t.evaluate(`document.querySelector('[data-rule=${rule}] button').click()`);
+    equal(await sign(t, 'firewall'), ['go', 'It got through.'], 'start');
+    await click('web');
+    equal(await sign(t, 'firewall'), ['stop', 'Blocked.'], 'block above allow');
+    equal(await t.evaluate(`document.querySelector('[data-demo=firewall] .verdict span').textContent`), 'Rule 2 now catches it before rule 3 lets everything in.', 'reason');
+    await click('web');
+    equal(await t.evaluate(`document.activeElement.matches('button:enabled')`), true, 'focus kept');
+    await click('all'); await click('all');
+    equal(await sign(t, 'firewall'), ['go', 'It got through.'], 'allow back on top');
+  }),
+  test('deploy sign: every rule must be met', async () => {
+    const t = await chrome.open(home);
+    const flip = name => t.evaluate(`document.querySelector('[data-demo=deploy] [name=${name}]').click()`);
+    await flip('image'); await flip('limits');
+    equal(await sign(t, 'deploy'), ['stop', 'Refused.'], 'two of three');
+    await flip('root');
+    equal(await sign(t, 'deploy'), ['go', 'Deployed.'], 'all three');
+  }),
+  test('tenants sign: the restricted role hides other customers', async () => {
+    const t = await chrome.open(home);
+    const rows = `[...document.querySelectorAll('[data-demo=tenants] tbody tr')].filter(r => r.offsetHeight).length`;
+    equal([await sign(t, 'tenants'), await t.evaluate(rows)], [['go', 'Everything leaked.'], 4], 'superuser');
+    await t.evaluate(`document.querySelector('[value=restricted]').click()`);
+    equal([await sign(t, 'tenants'), await t.evaluate(rows)], [['stop', 'Contained.'], 2], 'restricted');
+  }),
+  test('the opening plays once and stops when a visitor takes over', async () => {
+    const [watch, grab] = await Promise.all([chrome.open(home, { reduce: false }), chrome.open(home, { reduce: false })]);
+    equal(await sign(watch, 'checkout'), ['go', 'Go ahead.'], 'starts fair');
+    await grab.evaluate(`document.querySelector('[type=range]').focus()`);
+    await new Promise(r => setTimeout(r, 3500));
+    equal(await sign(watch, 'checkout'), ['stop', 'Nice try.'], 'ends caught');
+    equal(await sign(grab, 'checkout'), ['go', 'Go ahead.'], 'left alone');
   }),
   test('an empty form explains each problem and moves to the first', async () => {
     const t = await chrome.open(home);
@@ -104,10 +149,17 @@ jobs.push(
     const r = await t.evaluate(fill + send);
     equal([r.message, r.disabled, r.result.includes(site.person.email)], ['Hello Arsh', false, true]);
   }),
-  test('reduced motion turns the animation off', async () => {
-    const name = `getComputedStyle(document.querySelector('.bar')).animationName`;
-    const [still, moving] = await Promise.all([chrome.open(home), chrome.open(home, { reduce: false })]);
-    equal([await still.evaluate(name), await moving.evaluate(name)], ['none', 'grow']);
+  test('reduced motion turns movement off', async () => {
+    const t = await chrome.open(home);
+    equal(await t.evaluate(`getComputedStyle(document.querySelector('.paddle')).transitionDuration`), '0s');
+  }),
+  test('the contact sign shows Stop until the form is right', async () => {
+    const t = await chrome.open(home, { mock: { status: 200 } });
+    const face = `document.querySelector('.contact .sign').dataset.state`;
+    await t.evaluate(`document.forms[0].requestSubmit()`);
+    equal(await t.evaluate(face), 'stop', 'empty');
+    await t.evaluate(fill + send);
+    equal(await t.evaluate(face), 'go', 'sent');
   }),
 );
 await Promise.all(jobs);
