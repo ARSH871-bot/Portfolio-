@@ -1,8 +1,15 @@
 {
   "name": "arsh-portfolio",
-  "version": "1.0.0",
-  "description": "Arsh Vhora — Junior Full-Stack Developer Portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Arsh Vhora's portfolio site and CV, generated from content/site.json",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "build": "node scripts/build.mjs && node scripts/render.mjs",
+    "preview": "node scripts/preview.mjs",
     "build:email": "npx --yes mjml@5.4.1 email/contact-notification.mjml -o email/contact-notification.html",
     "watch:email": "npx --yes mjml@5.4.1 email/contact-notification.mjml -o email/contact-notification.html -w"
   }
