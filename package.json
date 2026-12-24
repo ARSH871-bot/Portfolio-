@@ -9,8 +9,14 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs && node scripts/render.mjs",
+    "test": "node scripts/test.mjs",
+    "test:links": "node scripts/links.mjs",
+    "ready": "npm run build && npm test",
     "preview": "node scripts/preview.mjs",
     "build:email": "npx --yes mjml@5.4.1 email/contact-notification.mjml -o email/contact-notification.html",
     "watch:email": "npx --yes mjml@5.4.1 email/contact-notification.mjml -o email/contact-notification.html -w"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
   }
 }
