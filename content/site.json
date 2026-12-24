@@ -240,7 +240,59 @@
       "proof": [
         "A rule that never runs is one of the mistakes it finds. I own that analysis and the shared pipeline, and I'm Scrum Master in a team of four."
       ],
-      "scene": "bridge"
+      "scene": "bridge",
+      "caseStudy": {
+        "file": "netwise-case-study.html",
+        "link": "How Netwise works",
+        "title": "The scanner that admits what it couldn't check",
+        "description": "How Netwise finds firewall mistakes, and why it never shows a pass it can't prove.",
+        "sections": [
+          {
+            "heading": "The problem",
+            "text": [
+              "A firewall reads its rules from top to bottom and obeys the first one that matches. Put a rule in the wrong place and it does nothing, yet the file still looks right."
+            ],
+            "demo": "firewall"
+          },
+          {
+            "heading": "What my part checks",
+            "text": [
+              "Netwise is a team project. I own access control, which asks four questions about the rules."
+            ],
+            "list": [
+              "Is this exact request allowed or blocked, as it should be?",
+              "Can any request in a whole range get through? This searches the full range at once, so it proves the answer instead of sampling it.",
+              "Which rules can never run, because an earlier one always matches first?",
+              "Does the file point to a list that was never written?"
+            ]
+          },
+          {
+            "heading": "Saying “I don’t know”",
+            "text": [
+              "A security tool that fails quietly is worse than none. So the four questions run separately, and if one can't be answered, Netwise says it could not check.",
+              "It reports all clear only when every question got an answer."
+            ],
+            "image": {
+              "src": "assets/netwise.webp",
+              "width": 860,
+              "height": 538,
+              "alt": "Netwise scan results showing 5 problems found, 0 checks passed and 1 check that could not run."
+            }
+          },
+          {
+            "heading": "Explaining it",
+            "text": [
+              "A language model on the same machine turns each finding into plain English, so company settings never leave the building. The evidence sits next to every explanation, and people can check it for themselves."
+            ]
+          },
+          {
+            "heading": "What it can't do yet",
+            "text": [
+              "Netwise is still in development. People can give it their own rules for single requests, but the whole-range search still uses our examples."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "eks",
