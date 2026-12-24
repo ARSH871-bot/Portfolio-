@@ -50,8 +50,11 @@ code,pre{font-family:"Overpass Mono",ui-monospace,monospace;font-size:.95rem}
 .sign::before{content:"";position:absolute;z-index:0;top:4rem;bottom:0;width:1rem;background:linear-gradient(90deg,#8b98a4,#dfe6ec 45%,#9aa7b3)}
 .paddle{position:relative;z-index:1;width:var(--size);aspect-ratio:1;transform-style:preserve-3d;transition:transform .75s var(--spring)}
 .sign[data-state=go] .paddle{transform:rotateY(180deg)}
-.paddle svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;filter:drop-shadow(0 3px 0 #0003)}
+/* The faces swap when the sign is edge-on. Safari ignores backface-visibility on SVG, so don't rely on it. */
+.paddle svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 0 #0003);transition:opacity 0s .13s}
 .paddle .go{transform:rotateY(180deg)}
+.paddle .go,.sign[data-state=go] .stop{opacity:0}
+.sign[data-state=go] .go{opacity:1}
 .paddle polygon{fill:var(--stop);stroke:var(--stop);stroke-width:3;stroke-linejoin:round}
 .paddle .go polygon{fill:var(--go);stroke:var(--go)}
 .paddle .rim.rim{fill:#fff;stroke:#fff}
@@ -244,5 +247,8 @@ footer{background:var(--road);color:var(--soft-road);padding-block:1.75rem}
   .top .wrap{gap:0 1rem}
   .top ul{gap:.85rem;font-size:1rem}
   .plate{padding:1.15rem 1.05rem 1rem}
+  .hero .words p{font-size:1.125rem;margin-top:1.2rem}
+  .hero .actions{gap:.6rem;margin-top:1.4rem}
+  .hero .button{font-size:1rem;padding:.85rem 1rem .75rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}.paddle,.button,.switch input{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}.paddle,.paddle svg,.button,.switch input{transition:none}}
