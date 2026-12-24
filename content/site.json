@@ -202,14 +202,16 @@
               "Block unverified apps from calling the database, which is monitored but not enforced"
             ]
           }
-        ]
+        ],
+        "link": "How Preloved works"
       },
       "featured": true,
       "pitch": "A second-hand marketplace for buyers, sellers and admins.",
       "proof": [
         "You've just tried its checkout. The real one runs on AWS Lambda and prices every cart from the database. More than 200 tests guard who can read and write what.",
         "It's a team project, and I made most of the commits. Payments run in PayPal's test mode."
-      ]
+      ],
+      "scene": "shops"
     },
     {
       "id": "netwise",
@@ -237,7 +239,8 @@
       "pitch": "Finds security mistakes in router and firewall settings, and explains them in plain English.",
       "proof": [
         "A rule that never runs is one of the mistakes it finds. I own that analysis and the shared pipeline, and I'm Scrum Master in a team of four."
-      ]
+      ],
+      "scene": "bridge"
     },
     {
       "id": "eks",
@@ -266,7 +269,8 @@
           "label": "Read the code",
           "url": "https://github.com/ARSH871-bot/eks-kyverno-policy-as-code"
         }
-      ]
+      ],
+      "scene": "port"
     },
     {
       "id": "quizforge",
@@ -339,8 +343,10 @@
               "Every transaction makes two extra trips to the database. Signing in isn't covered either, because at that point the app doesn't know who the customer is. Those paths rely on checks in the app's own code."
             ]
           }
-        ]
-      }
+        ],
+        "link": "Read what went wrong"
+      },
+      "scene": "villas"
     },
     {
       "id": "cp-ryzen",
@@ -399,8 +405,10 @@
               "Licence checks on a server. Today they run only on the user's machine."
             ]
           }
-        ]
-      }
+        ],
+        "link": "How CP Ryzen works"
+      },
+      "scene": "port"
     }
   ],
   "moreProjects": [

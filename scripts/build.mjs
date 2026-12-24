@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demos, paddle } from './demos.mjs';
+import { road, scenes } from './scenes.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT = path.join(ROOT, '_site');
@@ -25,7 +26,7 @@ const ld = data => `<script type="application/ld+json">${JSON.stringify(data).re
 const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg stroke-linejoin='round' stroke-width='8'%3E%3Cpath d='M61 5h78l56 56v78l-56 56H61L5 139V61z' fill='%23fff' stroke='%23fff'/%3E%3Cpath d='M66 18h68l48 48v68l-48 48H66l-48-48V66z' fill='%23c4122f'/%3E%3C/g%3E%3Cpath d='M58 146l42-96 42 96M74 116h52' fill='none' stroke='%23fff' stroke-width='20'/%3E%3C/svg%3E";
 const CSP = "default-src 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.emailjs.com; base-uri 'none'; form-action 'none'";
 
-function page({ file, title, description, body, data, base = '', index = true }) {
+function page({ file, title, description, body, data, base = '', index = true, time = 'harbour' }) {
   const url = site.url + (file === 'index.html' ? '' : file), home = base || './';
   return `<!DOCTYPE html>
 <!-- Generated from content/site.json by scripts/build.mjs. Edit that file, not this one. -->
@@ -56,7 +57,7 @@ ${data ? ld(data) : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
+<header class="top ${time}-time"><div class="wrap">
   <a class="home" href="${home}">${esc(p.name)}</a>
   <nav aria-label="Main"><ul>
     <li><a href="${home}#work">Work</a></li>
@@ -76,19 +77,19 @@ ${body}
 const paragraphs = list => each(list, t => `<p>${esc(t)}</p>`);
 const image = i => `<img src="${i.src}" width="${i.width}" height="${i.height}" alt="${esc(i.alt)}" loading="lazy">`;
 
-const project = x => `<article class="project" id="${x.id}"><div class="wrap">
+const project = x => `<article class="project ${x.scene}-time" id="${x.id}"><div class="wrap">
   <div class="words">
     <h2>${esc(x.title)}</h2>
     <p>${esc(x.pitch)}</p>
     ${paragraphs(x.proof)}
     <p class="soft">Built with ${esc(x.stack.join(', '))}.</p>
     <div class="links">
-      ${x.caseStudy ? `<a href="${x.caseStudy.file}">${x.id === 'quizforge' ? 'Read what went wrong' : `How ${esc(x.title)} works`}</a>` : ''}
+      ${x.caseStudy ? `<a href="${x.caseStudy.file}">${esc(x.caseStudy.link)}</a>` : ''}
       ${each(x.links, l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`)}
     </div>
   </div>
-  ${x.demo ? demos[x.demo] : image(x.image)}
-</div></article>`;
+  ${x.demo ? demos[x.demo] : `<div class="billboard">${image(x.image)}</div>`}
+</div>${scenes[x.scene]}${road}</article>`;
 
 const row = (when, title, text) => `<li><h3>${title}</h3>${when ? `<span class="when">${when}</span>` : ''}<p>${text}</p></li>`;
 const link = (url, text) => url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text);
@@ -128,10 +129,10 @@ const home = () => page({
     </div>
   </div>
   ${demos.checkout}
-</div><div class="road"></div></section>
+</div>${scenes.harbour}${road}</section>
 <section id="work" aria-label="Work">
 ${project(featured[0])}
-<div class="dare"><div class="wrap"><h2>Go on, try the others</h2><p>${esc(site.workIntro)}</p></div></div>
+<div class="dare bridge-time"><div class="wrap"><h2>Go on, try the others</h2><p>${esc(site.workIntro)}</p></div></div>
 ${each(featured.slice(1), project)}
 </section>
 <section class="record" id="experience" aria-labelledby="experience-title"><div class="wrap">
@@ -151,7 +152,7 @@ ${each(site.moreProjects, m => row('', link(m.url, m.title), esc(m.text)))}
     </ul></div>
     <div><h2>Skills</h2><dl class="rows">${each(site.skills, s => `<div><dt>${esc(s.group)}</dt><dd>${esc(s.items.join(', '))}</dd></div>`)}</dl></div>
   </div>
-</div></section>
+</div>${scenes.city}${road}</section>
 <section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap">
   <div class="words">
     <h2 id="contact-title">Go ahead, say hello</h2>
@@ -171,16 +172,15 @@ ${each(site.moreProjects, m => row('', link(m.url, m.title), esc(m.text)))}
 });
 
 const study = x => page({
-  file: x.caseStudy.file, title: `${x.caseStudy.title} | ${p.name}`, description: x.caseStudy.description,
+  time: x.scene, file: x.caseStudy.file, title: `${x.caseStudy.title} | ${p.name}`, description: x.caseStudy.description,
   data: { '@context': 'https://schema.org', '@type': 'Article', headline: x.caseStudy.title, description: x.caseStudy.description, url: site.url + x.caseStudy.file, dateModified: site.updated, author: { '@type': 'Person', name: p.name, url: site.url } },
   body: `<article>
-<header class="study-top"><div class="wrap"><h1>${esc(x.caseStudy.title)}</h1><p>${esc(x.caseStudy.description)}</p></div></header>
-<div class="road"></div>
+<header class="study-top ${x.scene}-time"><div class="wrap"><h1>${esc(x.caseStudy.title)}</h1><p>${esc(x.caseStudy.description)}</p></div>${scenes[x.scene]}${road}</header>
 <div class="wrap prose">
 ${each(x.caseStudy.sections, s => `<section><h2>${esc(s.heading)}</h2>
 ${paragraphs(s.text)}
 ${s.steps ? `<ol>${each(s.steps, t => `<li>${esc(t)}</li>`)}</ol>` : ''}${s.list ? `<ul>${each(s.list, t => `<li>${esc(t)}</li>`)}</ul>` : ''}${s.code ? `<pre class="yaml"><code>${s.code.replace(/</g, '&lt;')}</code></pre>` : ''}
-${paragraphs(s.after)}${s.demo ? `<div class="stage">${demos[s.demo]}</div>` : ''}</section>`)}
+${paragraphs(s.after)}${s.demo ? `<div class="stage">${demos[s.demo]}</div>` : ''}${s.image ? image(s.image) : ''}</section>`)}
   <div class="actions">
     ${each(x.links, l => `<a class="button" href="${esc(l.url)}">${esc(l.label)}</a>`)}
     <a class="button plain" href="./#work">See my other work</a>
@@ -191,7 +191,7 @@ ${paragraphs(s.after)}${s.demo ? `<div class="stage">${demos[s.demo]}</div>` : '
 // GitHub Pages serves 404.html at any depth, so its links must be absolute.
 const notFound = () => page({
   file: '404.html', title: `Page not found | ${p.name}`, description: 'This page does not exist.', index: false, base: new URL(site.url).pathname,
-  body: `<div class="hero"><div class="wrap"><div class="words"><h1>Stop. No road here.</h1><p>The link may be old or mistyped.</p><div class="actions"><a class="button" href="${new URL(site.url).pathname}">Go to the home page</a></div></div><div class="sign" data-state="stop">${paddle}</div></div><div class="road"></div></div>`,
+  body: `<div class="hero"><div class="wrap"><div class="words"><h1>Stop. No road here.</h1><p>The link may be old or mistyped.</p><div class="actions"><a class="button" href="${new URL(site.url).pathname}">Go to the home page</a></div></div><div class="sign" data-state="stop">${paddle}</div></div>${scenes.harbour}${road}</div>`,
 });
 
 export const studies = site.projects.filter(x => x.caseStudy);

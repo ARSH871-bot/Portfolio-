@@ -12,10 +12,10 @@ function judge(sign, state, verdict, why) {
 const demos = {
   // Preloved: the server prices the cart from its own database.
   checkout(sign) {
-    const slider = sign.querySelector('input'), asked = sign.querySelector('.asked');
+    const slider = sign.querySelector('input'), asked = sign.querySelectorAll('.asked');
     const update = () => {
       const price = +slider.value;
-      asked.textContent = `$${price}`;
+      asked.forEach(el => (el.textContent = `$${price}`));
       slider.style.setProperty('--at', `${((price - 1) / 119) * 100}%`);
       if (price === 120) judge(sign, 'go', 'Go ahead.', 'That’s the price in the database.');
       else judge(sign, 'stop', 'Nice try.', 'The server ignores your price and looks up its own.');
@@ -40,6 +40,7 @@ const demos = {
       const order = [...list.children].map(li => li.dataset.rule);
       [...list.children].forEach((li, i) => (li.querySelector('button').disabled = i === 0));
       const all = order.indexOf('all') + 1, web = order.indexOf('web') + 1;
+      [...list.children].forEach((li, i) => li.classList.toggle('decides', i + 1 === Math.min(all, web)));
       if (web < all) judge(sign, 'stop', 'Blocked.', `Rule ${web} now catches it before rule ${all} lets everything in.`);
       else judge(sign, 'go', 'It got through.', `Rule ${all} allows everything, so rule ${web} never runs. Move it up.`);
     };

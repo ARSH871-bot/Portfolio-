@@ -4,6 +4,7 @@ import path from 'node:path';
 import { ROOT, OUT, CV_FILE, OG_FILE, site, esc, dates, certLine } from './build.mjs';
 import { launch, serve } from './chrome.mjs';
 import { paddle } from './demos.mjs';
+import { road, scenes } from './scenes.mjs';
 
 const p = site.person;
 const font = '@font-face{font-family:Overpass;src:url(assets/overpass.woff2);font-weight:100 900}*{box-sizing:border-box;margin:0;padding:0}';
@@ -29,10 +30,10 @@ ul{padding-left:12pt;margin-top:1.5pt}.contact{margin:4pt 0 7pt}</style>
 <section><h2>References</h2><p>${esc(site.cvReferences)}</p></section></html>`;
 
 const og = `<!DOCTYPE html><html><meta charset="UTF-8"><link rel="stylesheet" href="assets/site.css"><style>
-body{width:1200px;height:630px;overflow:hidden;background:var(--sky);position:relative}
-h1{position:absolute;left:64px;top:70px;width:690px;font-size:92px}p{position:absolute;left:68px;top:474px;font-size:34px;font-weight:700}
-.sign{position:absolute;right:56px;top:64px;width:330px;height:566px;--size:330px}.road{position:absolute;inset:auto 0 0}</style>
-<h1>${esc(site.headline)}</h1><p>${esc(p.name)}, Auckland</p><div class="sign" data-state="stop">${paddle}</div><div class="road"></div></html>`;
+body{width:1200px;height:630px}.hero{height:630px;padding:0}
+h1{position:absolute;z-index:1;left:60px;top:52px;width:700px;font-size:88px}h1+p{position:absolute;z-index:1;left:64px;top:326px;font-size:32px;font-weight:700}
+.hero .sign{position:absolute;z-index:1;right:64px;top:52px;width:300px;height:518px;--size:300px}.road{position:absolute;inset:auto 0 0}.ute{animation:none;width:190px;transform:translateX(560px)}</style>
+<div class="hero"><h1>${esc(site.headline)}</h1><p>${esc(p.name)}, Auckland</p><div class="sign" data-state="stop">${paddle}</div>${scenes.harbour}${road}</div></html>`;
 
 const work = path.join(ROOT, '.render');
 fs.mkdirSync(work, { recursive: true });

@@ -1,4 +1,6 @@
 // The Stop/Go signs. Each one is a small copy of a real check; assets/site.js makes them work.
+import { jacket } from './scenes.mjs';
+
 const corners = r => [[-.414, -1], [.414, -1], [1, -.414], [1, .414], [.414, 1], [-.414, 1], [-1, .414], [-1, -.414]].map(([x, y]) => `${(100 + x * r).toFixed(1)},${(100 + y * r).toFixed(1)}`).join(' ');
 const face = (name, word) => `<svg class="${name}" viewBox="0 0 200 200"><polygon points="${corners(98)}" class="rim"/><polygon points="${corners(88)}"/><text x="100" y="124">${word}</text></svg>`;
 export const paddle = `<div class="paddle" aria-hidden="true">${face('stop', 'STOP')}${face('go', 'GO')}</div>`;
@@ -17,6 +19,7 @@ const toggle = (id, label) => `<label class="switch"><input type="checkbox" name
 
 export const demos = {
   checkout: sign('checkout', 'stop', 'Try to pay less for this jacket', `
+    <div class="rail">${jacket}<p class="tag" aria-hidden="true"><span class="asked">$1</span></p></div>
     <input type="range" min="1" max="120" value="1" aria-label="Price your browser sends, in dollars">
     <dl class="prices"><div><dt>Your browser says</dt><dd class="asked">$1</dd></div><div><dt>The server charges</dt><dd>$120</dd></div></dl>`,
     'Nice try.', 'The server ignores your price and looks up its own.'),
