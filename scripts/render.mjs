@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, OUT, CV_FILE, OG_FILE, site, esc, dates, certLine } from './build.mjs';
 import { launch, serve } from './chrome.mjs';
+import { paddle } from './demos.mjs';
 
 const p = site.person;
 const font = '@font-face{font-family:Overpass;src:url(assets/overpass.woff2);font-weight:100 900}*{box-sizing:border-box;margin:0;padding:0}';
@@ -13,9 +14,9 @@ const cv = `<!DOCTYPE html><html lang="en-NZ"><meta charset="UTF-8"><title>${esc
 @page{size:A4;margin:15mm 17mm}
 body{font:400 9.6pt/1.42 Overpass;color:#10221c;font-kerning:none;word-spacing:.06em} /* tight kerning made CV scanners read REST API as one word */
 h1{font-size:23pt;font-weight:850;letter-spacing:-.02em;line-height:1.1}
-h2{font-size:12.5pt;font-weight:800;color:#0a5c45;margin:12pt 0 4pt;break-after:avoid}
+h2{font-size:12.5pt;font-weight:800;color:#0b4f8a;margin:12pt 0 4pt;break-after:avoid}
 h3{font-size:10.4pt;font-weight:800;break-after:avoid}
-a{color:#0a5c45}.soft{color:#48594f}section>div{margin-top:6.5pt;break-inside:avoid}
+a{color:#0b4f8a}.soft{color:#48594f}section>div{margin-top:6.5pt;break-inside:avoid}
 ul{padding-left:12pt;margin-top:1.5pt}.contact{margin:4pt 0 7pt}</style>
 <h1>${esc(p.cvName)}</h1>
 <p class="contact">${esc(p.city)}, <a href="mailto:${p.email}">${p.email}</a><br><a href="${site.url}">${short(site.url)}</a>, <a href="${p.github}">${short(p.github)}</a>, <a href="${p.linkedin}">${short(p.linkedin)}</a></p>
@@ -27,11 +28,11 @@ ul{padding-left:12pt;margin-top:1.5pt}.contact{margin:4pt 0 7pt}</style>
 <section><h2>Skills</h2>${list(site.skills, s => `<p><b>${esc(s.group)}:</b> ${esc(s.items.join(', '))}</p>`)}</section>
 <section><h2>References</h2><p>${esc(site.cvReferences)}</p></section></html>`;
 
-const og = `<!DOCTYPE html><html><meta charset="UTF-8"><style>${font}
-body{width:1200px;height:630px;background:#0a5c45;padding:22px;font-family:Overpass;color:#fff}
-div{height:100%;border:8px solid #fff;border-radius:34px;padding:64px 68px;display:flex;flex-direction:column;justify-content:space-between}
-h1{font-size:128px;font-weight:850;letter-spacing:-.04em;line-height:1}p{font-size:46px;font-weight:600;line-height:1.25}</style>
-<div><h1>${esc(p.name)}</h1><p>${esc(p.jobTitle)}<br>${esc(p.city)}</p></div></html>`;
+const og = `<!DOCTYPE html><html><meta charset="UTF-8"><link rel="stylesheet" href="assets/site.css"><style>
+body{width:1200px;height:630px;overflow:hidden;background:var(--sky);position:relative}
+h1{position:absolute;left:64px;top:70px;width:690px;font-size:92px}p{position:absolute;left:68px;top:474px;font-size:34px;font-weight:700}
+.sign{position:absolute;right:56px;top:64px;width:330px;height:566px;--size:330px}.road{position:absolute;inset:auto 0 0}</style>
+<h1>${esc(site.headline)}</h1><p>${esc(p.name)}, Auckland</p><div class="sign" data-state="stop">${paddle}</div><div class="road"></div></html>`;
 
 const work = path.join(ROOT, '.render');
 fs.mkdirSync(work, { recursive: true });

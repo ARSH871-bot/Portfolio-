@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "url": "https://arsh871-bot.github.io/Portfolio-/",
   "person": {
     "name": "Arsh Vhora",
@@ -10,9 +10,9 @@
     "github": "https://github.com/ARSH871-bot",
     "linkedin": "https://www.linkedin.com/in/arsh-vhora-4b8226312"
   },
-  "headline": "I'm Arsh, a junior full-stack and cloud developer in Auckland.",
-  "intro": "I build web apps with React, TypeScript and Python. I finished a Bachelor of Information Technology with Distinction in December 2026, and I'm a Microsoft-certified Azure Solutions Architect.",
-  "lookingFor": "I'm looking for a junior developer or cloud role in Auckland, and I'm open to full-time, part-time or contract work.",
+  "headline": "I build software that knows when to say stop.",
+  "intro": "I'm Arsh Vhora, a junior full-stack and cloud developer in Auckland. I have a Bachelor of IT with Distinction, and I'm a Microsoft-certified Azure Solutions Architect.",
+  "lookingFor": "I'm looking for full-time, part-time or contract work.",
   "workRights": "I'm on a New Zealand Post Study Work Visa and can work full-time.",
   "searchDescription": "Arsh Vhora is a junior full-stack and cloud developer in Auckland, New Zealand, with a Bachelor of IT (Distinction) and Azure Solutions Architect Expert certification.",
   "contactNote": "AI Sentinels and Fairweb both wrote letters about my internships. Ask me for a copy.",
@@ -29,12 +29,12 @@
       "place": "120 hours in total",
       "start": "2026-08",
       "end": "2026-11",
-      "kind": "software",
       "points": [
         "Reviewed website content and found ways to improve its on-page SEO.",
         "Helped with website updates.",
         "Helped set up online business listings, so local customers could find businesses in search."
-      ]
+      ],
+      "short": "Found ways to improve on-page SEO, helped with website updates, and helped set up local business listings."
     },
     {
       "role": "Software engineering intern",
@@ -42,14 +42,14 @@
       "place": "Auckland",
       "start": "2025-12",
       "end": "2026-06",
-      "kind": "software",
       "points": [
         "Built parts of the product's front end in React 19 and Next.js with TypeScript, including live data and charts.",
         "Worked on Python and FastAPI services that check text, images and audio for signs of AI generation, using AWS Bedrock, Hugging Face and OpenAI.",
         "Collected and processed data on AWS EC2 and stored it in S3 as Parquet files.",
         "Packaged features with Docker and deployed them to the live product.",
         "Worked in a shared Git workflow where teammates reviewed each other's code."
-      ]
+      ],
+      "short": "Built React and Next.js screens, worked on Python services that detect AI-made content, and shipped features to the live product with Docker and AWS."
     },
     {
       "role": "Shift manager",
@@ -57,12 +57,12 @@
       "place": "Auckland",
       "start": "2024-04",
       "end": null,
-      "kind": "work",
       "points": [
         "Run shifts of 8 to 12 crew through the busiest periods.",
         "Trained more than 10 new crew members.",
         "Keep quality, service and cleanliness at audit standard."
-      ]
+      ],
+      "short": "Run shifts of 8 to 12 crew. Trained more than 10 people."
     },
     {
       "role": "Front-end development intern",
@@ -70,30 +70,26 @@
       "place": "Anand, India",
       "start": "2022-04",
       "end": "2023-08",
-      "kind": "software",
       "points": [
         "Delivered more than 8 client websites in HTML and CSS over 16 months.",
         "Turned Figma designs into responsive pages for desktop and mobile."
-      ]
+      ],
+      "short": "Built more than 8 client websites from Figma designs."
     }
   ],
   "education": [
     {
       "title": "Bachelor of Information Technology with Distinction",
       "org": "Otago Polytechnic Auckland International Campus",
-      "short": "Otago Polytechnic",
       "start": "2024-02",
       "end": "2026-12",
-      "onRoster": true,
-      "rosterTitle": "Bachelor of Information Technology",
       "note": "A+ in Artificial Intelligence and Data Science, Internet of Things and Cloud Computing, and Embedded Systems. A in Cybersecurity."
     },
     {
       "title": "Senior Secondary, 12th Grade",
       "org": "Knowledge Highschool, Anand, India",
       "start": "2021-01",
-      "end": "2022-03",
-      "onRoster": false
+      "end": "2022-03"
     }
   ],
   "certifications": [
@@ -149,7 +145,6 @@
           "url": "https://preloved-54326.web.app"
         }
       ],
-      "codeNote": "The code is private for now.",
       "image": {
         "src": "assets/preloved.webp",
         "width": 1280,
@@ -175,11 +170,12 @@
             ],
             "steps": [
               "The buyer checks out. The browser sends the cart and a sign-in token.",
-              "An AWS Lambda function checks the token, the stock and the price.",
+              "An AWS Lambda function checks the token and the stock, and looks up the price itself.",
               "It creates the PayPal order, and the buyer approves it.",
               "The function takes the payment and writes the order to the database itself.",
               "PayPal sends a signed message to confirm. The signature is checked, and repeats are ignored."
-            ]
+            ],
+            "demo": "checkout"
           },
           {
             "heading": "Who can see what",
@@ -207,7 +203,13 @@
             ]
           }
         ]
-      }
+      },
+      "featured": true,
+      "pitch": "A second-hand marketplace for buyers, sellers and admins.",
+      "proof": [
+        "You've just tried its checkout. The real one runs on AWS Lambda and prices every cart from the database. More than 200 tests guard who can read and write what.",
+        "It's a team project, and I made most of the commits. Payments run in PayPal's test mode."
+      ]
     },
     {
       "id": "netwise",
@@ -230,12 +232,41 @@
           "url": "https://github.com/ARSH871-bot/Netwise"
         }
       ],
-      "image": {
-        "src": "assets/netwise.webp",
-        "width": 860,
-        "height": 538,
-        "alt": "Netwise scan results showing 5 problems found, 0 checks passed and 1 check that could not run."
-      }
+      "featured": true,
+      "demo": "firewall",
+      "pitch": "Finds security mistakes in router and firewall settings, and explains them in plain English.",
+      "proof": [
+        "A rule that never runs is one of the mistakes it finds. I own that analysis and the shared pipeline, and I'm Scrum Master in a team of four."
+      ]
+    },
+    {
+      "id": "eks",
+      "title": "EKS policy platform",
+      "featured": true,
+      "demo": "deploy",
+      "role": "Solo project.",
+      "pitch": "A Kubernetes platform on AWS that refuses careless deployments.",
+      "proof": [
+        "The sign uses three of its five policies, with their real error messages. Terraform builds the platform, Argo CD keeps it matching Git, and Kyverno enforces the rules."
+      ],
+      "summary": "A Kubernetes platform on AWS that refuses deployments that break its rules.",
+      "points": [
+        "Kyverno rejects containers that run as root, use an unpinned image or don't declare their CPU and memory.",
+        "Terraform builds the infrastructure, and Argo CD keeps the cluster matching what's in Git."
+      ],
+      "stack": [
+        "Amazon EKS",
+        "Terraform",
+        "Kyverno",
+        "Argo CD",
+        "Helm"
+      ],
+      "links": [
+        {
+          "label": "Read the code",
+          "url": "https://github.com/ARSH871-bot/eks-kyverno-policy-as-code"
+        }
+      ]
     },
     {
       "id": "quizforge",
@@ -257,7 +288,59 @@
           "label": "Read the code",
           "url": "https://github.com/ARSH871-bot/QuizForge"
         }
-      ]
+      ],
+      "featured": true,
+      "demo": "tenants",
+      "pitch": "A quiz engine that keeps each customer's data apart, even when the code forgets to.",
+      "proof": [
+        "My security rules were once in place and protecting nothing, because the app connected as a superuser. A test caught it.",
+        "It's a solo project, and it hasn't launched yet."
+      ],
+      "caseStudy": {
+        "file": "quizforge-case-study.html",
+        "title": "The security rules that protected nothing",
+        "description": "How a test showed that QuizForge's database rules were being skipped, and the fix that made them work.",
+        "sections": [
+          {
+            "heading": "The goal",
+            "text": [
+              "QuizForge holds quizzes and scores for many customers in one database. If a developer forgets to filter a query by customer, the answer should be empty. It should never be somebody else's data.",
+              "PostgreSQL can enforce that itself with row-level security. I wrote a rule for each table that holds customer data."
+            ]
+          },
+          {
+            "heading": "What was wrong",
+            "text": [
+              "PostgreSQL skips those rules for a superuser, and the app was connecting as one. Every rule was in place, and none of them did anything.",
+              "I had a test, and it passed. But it checked the settings of a role the app never used, so it proved nothing."
+            ]
+          },
+          {
+            "heading": "See the difference",
+            "demo": "tenants",
+            "text": [
+              "The query is the same both times. Only the role changes."
+            ]
+          },
+          {
+            "heading": "The fix",
+            "text": [
+              "Each database transaction now switches to a role that can't skip the rules, and names the customer it's working for."
+            ],
+            "code": "SET LOCAL ROLE quizforge_app;\nSET LOCAL app.workspace_id = '<uuid>';",
+            "after": [
+              "Both settings end with the transaction, so a shared connection can't carry one customer's access into the next request.",
+              "The new test adds a row for one customer, then asks for it as another. It has to come back empty."
+            ]
+          },
+          {
+            "heading": "What it costs",
+            "text": [
+              "Every transaction makes two extra trips to the database. Signing in isn't covered either, because at that point the app doesn't know who the customer is. Those paths rely on checks in the app's own code."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cp-ryzen",
@@ -275,7 +358,6 @@
         "MySQL"
       ],
       "links": [],
-      "codeNote": "The code is private for now.",
       "caseStudy": {
         "file": "cpryzen-case-study.html",
         "title": "CP Ryzen: shipping software for the desktop",
@@ -322,11 +404,6 @@
     }
   ],
   "moreProjects": [
-    {
-      "title": "EKS policy platform",
-      "url": "https://github.com/ARSH871-bot/eks-kyverno-policy-as-code",
-      "text": "Terraform, Argo CD and Kyverno on Amazon EKS. Containers that don't declare their CPU and memory needs are rejected before they run."
-    },
     {
       "title": "Delivery platform for the OpenTelemetry shop",
       "url": "https://github.com/ARSH871-bot/devopsbyarsh-shop",
@@ -389,5 +466,7 @@
       ]
     }
   ],
-  "cvReferences": "A reference from Fairweb, and completion letters from AI Sentinels and TechnoGuide Infosoft, are available on request."
+  "cvReferences": "A reference from Fairweb, and completion letters from AI Sentinels and TechnoGuide Infosoft, are available on request.",
+  "workIntro": "Good software checks before it trusts. Each sign below is a small copy of a check from one of my projects, and it follows the same rule as the real one.",
+  "recordIntro": "I finished my degree with Distinction while managing shifts at McDonald's and completing two internships."
 }

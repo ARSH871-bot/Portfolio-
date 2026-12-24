@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { demos, paddle } from './demos.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT = path.join(ROOT, '_site');
@@ -10,23 +11,22 @@ export const OG_FILE = 'og-image.png';
 export const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8'));
 const p = site.person;
 
-export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replaceAll("'", '’');
 const each = (list, fn) => (list ?? []).map(fn).join('\n');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const month = ym => `${MONTHS[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
-export const dates = (x, now = 'now', show = month) => {
+export const dates = (x, now = 'now') => {
   const sameYear = x.end?.slice(0, 4) === x.start.slice(0, 4);
-  return `${sameYear ? show(x.start).slice(0, -5) : show(x.start)} to ${x.end ? show(x.end) : now}`;
+  return `${sameYear ? month(x.start).slice(0, -5) : month(x.start)} to ${x.end ? month(x.end) : now}`;
 };
 export const certLine = c => `${c.issuer}, ${c.detail}, ${month(c.earned)}`;
-const shortMonth = ym => month(ym).replace(/^(\w{3})\w*/, '$1');
 const ld = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
-const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a5c45'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M19 47 32 17l13 30M24 37h16' fill='none' stroke='%23fff' stroke-width='6'/%3E%3C/svg%3E";
+const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg stroke-linejoin='round' stroke-width='8'%3E%3Cpath d='M61 5h78l56 56v78l-56 56H61L5 139V61z' fill='%23fff' stroke='%23fff'/%3E%3Cpath d='M66 18h68l48 48v68l-48 48H66l-48-48V66z' fill='%23c4122f'/%3E%3C/g%3E%3Cpath d='M58 146l42-96 42 96M74 116h52' fill='none' stroke='%23fff' stroke-width='20'/%3E%3C/svg%3E";
 const CSP = "default-src 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.emailjs.com; base-uri 'none'; form-action 'none'";
 
-function page({ file, title, description, body, data, base = '', index = true, script = false }) {
-  const url = site.url + (file === 'index.html' ? '' : file);
+function page({ file, title, description, body, data, base = '', index = true }) {
+  const url = site.url + (file === 'index.html' ? '' : file), home = base || './';
   return `<!DOCTYPE html>
 <!-- Generated from content/site.json by scripts/build.mjs. Edit that file, not this one. -->
 <html lang="en-NZ">
@@ -44,30 +44,27 @@ ${index ? `<link rel="canonical" href="${url}">
 <meta property="og:image" content="${site.url}${OG_FILE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(`${p.name}, ${p.jobTitle.toLowerCase()} in Auckland`)}">
+<meta property="og:image:alt" content="${esc(`A stop sign next to the words: ${site.headline}`)}">
 <meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="#0a5c45">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#cde3f6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16283a">
 <link rel="icon" href="${ICON}">
 <link rel="preload" href="${base}assets/overpass.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/site.css">
 ${data ? ld(data) : ''}
-${script ? `<script src="${base}assets/site.js" defer></script>` : ''}
+<script src="${base}assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
-  <a class="home" href="${base || './'}">${esc(p.name)}</a>
-  <nav aria-label="Main">
-    <ul>
-      <li><a href="${base || './'}#projects">Projects</a></li>
-      <li><a href="${base || './'}#experience">Experience</a></li>
-      <li><a href="${base || './'}#qualifications">Qualifications</a></li>
-      <li><a href="${base || './'}#skills">Skills</a></li>
-      <li><a href="${base || './'}#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-<main id="main" class="wrap">
+<header class="top"><div class="wrap">
+  <a class="home" href="${home}">${esc(p.name)}</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="${home}#work">Work</a></li>
+    <li><a href="${home}#experience">Experience</a></li>
+    <li><a href="${home}#contact">Contact</a></li>
+  </ul></nav>
+</div></header>
+<main id="main">
 ${body}
 </main>
 <footer><div class="wrap">${esc(p.name)}, ${esc(p.city)}. Last updated ${month(site.updated)}.</div></footer>
@@ -76,44 +73,25 @@ ${body}
 `.replace(/\n{2,}/g, '\n');
 }
 
-function roster() {
-  const items = [
-    ...site.experience.map(e => ({ ...e, name: e.role })),
-    ...site.education.filter(e => e.onRoster).map(e => ({ ...e, name: e.rosterTitle ?? e.title, org: e.short ?? e.org, kind: 'study' })),
-  ].sort((a, b) => b.start.localeCompare(a.start));
-  const at = ym => +ym.slice(0, 4) * 12 + +ym.slice(5, 7) - 1;
-  const firstYear = Math.min(...items.map(i => +i.start.slice(0, 4)));
-  const from = firstYear * 12, to = at(site.updated) + 1;
-  const pc = m => +(((m - from) / (to - from)) * 100).toFixed(2);
-  const years = [];
-  for (let y = firstYear; y * 12 < to; y++) years.push(y);
-  return `<section class="roster" aria-labelledby="roster-title"><div>
-  <h2 id="roster-title">What I've been doing since ${firstYear}</h2>
-  <ol>
-${each(items, i => {
-    const left = pc(at(i.start)), right = pc(i.end ? at(i.end) + 1 : to);
-    return `    <li><div><b>${esc(i.name)}</b><span>${esc(i.org)}, ${dates(i, 'now', shortMonth)}</span></div><div class="track" aria-hidden="true"><i class="bar ${i.kind}" style="left:${left}%;width:${+(right - left).toFixed(2)}%"></i></div></li>`;
-  })}
-  </ol>
-  <div class="years" aria-hidden="true"><div>${years.map(y => `<span style="left:${pc(y * 12)}%">${y}</span>`).join('')}</div></div>
-</div></section>`;
-}
+const paragraphs = list => each(list, t => `<p>${esc(t)}</p>`);
+const image = i => `<img src="${i.src}" width="${i.width}" height="${i.height}" alt="${esc(i.alt)}" loading="lazy">`;
 
-const image = i => i ? `<img src="${i.src}" width="${i.width}" height="${i.height}" alt="${esc(i.alt)}" loading="lazy">` : '';
-
-const project = x => `<article class="project" id="${x.id}">
-  <h3>${esc(x.title)}</h3>
-  <p class="role">${esc(x.role)}</p>
-  <p>${esc(x.summary)}</p>
-  <ul class="ticks">${each(x.points, t => `<li>${esc(t)}</li>`)}</ul>
-  <p class="stack-list">Built with ${esc(x.stack.join(', '))}.</p>
-  <div class="links">
-    ${x.caseStudy ? `<a href="${x.caseStudy.file}">How ${esc(x.title)} works</a>` : ''}
-    ${each(x.links, l => `<a href="${esc(l.url)}">${esc(l.label)}<span class="soft"> (${esc(new URL(l.url).hostname)})</span></a>`)}
-    ${x.codeNote ? `<span class="soft">${esc(x.codeNote)}</span>` : ''}
+const project = x => `<article class="project" id="${x.id}"><div class="wrap">
+  <div class="words">
+    <h2>${esc(x.title)}</h2>
+    <p>${esc(x.pitch)}</p>
+    ${paragraphs(x.proof)}
+    <p class="soft">Built with ${esc(x.stack.join(', '))}.</p>
+    <div class="links">
+      ${x.caseStudy ? `<a href="${x.caseStudy.file}">${x.id === 'quizforge' ? 'Read what went wrong' : `How ${esc(x.title)} works`}</a>` : ''}
+      ${each(x.links, l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`)}
+    </div>
   </div>
-  ${image(x.image)}
-</article>`;
+  ${x.demo ? demos[x.demo] : image(x.image)}
+</div></article>`;
+
+const row = (when, title, text) => `<li><h3>${title}</h3>${when ? `<span class="when">${when}</span>` : ''}<p>${text}</p></li>`;
+const link = (url, text) => url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text);
 
 const field = (id, name, label, attrs, tag = 'input') => `<div>
   <label for="${id}">${label}</label>
@@ -121,69 +99,64 @@ const field = (id, name, label, attrs, tag = 'input') => `<div>
   <p class="error" id="${id}-error"></p>
 </div>`;
 
+const degree = site.education[0];
+const featured = site.projects.filter(x => x.featured);
 const home = () => page({
   file: 'index.html',
   title: `${p.name}, ${p.jobTitle.toLowerCase()} in Auckland`,
   description: site.searchDescription,
-  script: true,
   data: {
     '@context': 'https://schema.org', '@type': 'Person', name: p.name, url: site.url, email: p.email, jobTitle: p.jobTitle,
     description: site.searchDescription,
     address: { '@type': 'PostalAddress', addressLocality: 'Auckland', addressCountry: 'NZ' },
-    [site.education[0].end ? 'alumniOf' : 'affiliation']: { '@type': 'CollegeOrUniversity', name: site.education[0].org },
+    [degree.end ? 'alumniOf' : 'affiliation']: { '@type': 'CollegeOrUniversity', name: degree.org },
     hasCredential: [
-      ...site.education.filter(e => e.onRoster && e.end).map(e => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: e.title, recognizedBy: { '@type': 'Organization', name: e.org } })),
+      ...(degree.end ? [{ '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: degree.title, recognizedBy: { '@type': 'Organization', name: degree.org } }] : []),
       ...site.certifications.map(c => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: c.title, recognizedBy: { '@type': 'Organization', name: c.issuer }, ...(c.url && { url: c.url }) })),
     ],
     worksFor: site.experience.filter(e => !e.end).map(e => ({ '@type': 'Organization', name: e.org })),
     knowsAbout: site.skills.slice(0, 3).flatMap(s => s.items), sameAs: [p.github, p.linkedin],
   },
-  body: `<section class="intro">
-  <h1>${esc(site.headline).replace(/\S+-\S+/g, '<span class="keep">$&</span>')}</h1>
-  <p>${esc(site.intro)}</p>
-  <p>${esc(site.lookingFor)}</p>
-  <div class="actions">
-    <a class="button" href="#contact">Contact me</a>
-    <a class="button plain" href="${CV_FILE}">Read my CV (PDF)</a>
-  </div>
-</section>
-${roster()}
-<section class="band" id="projects" aria-labelledby="projects-title">
-  <h2 id="projects-title">Projects</h2>
-  <div class="stack">
-${each(site.projects, project)}
-    <div>
-      <h3>More on GitHub</h3>
-      <ul class="more">${each(site.moreProjects, m => `<li><a href="${esc(m.url)}">${esc(m.title)}</a><p>${esc(m.text)}</p></li>`)}</ul>
+  body: `<section class="hero"><div class="wrap">
+  <div class="words">
+    <h1>${esc(site.headline)}</h1>
+    <p>${esc(site.intro)}</p>
+    <p><b>${esc(site.lookingFor)}</b></p>
+    <div class="actions">
+      <a class="button" href="#contact">Contact me</a>
+      <a class="button plain" href="${CV_FILE}">Read my CV (PDF)</a>
     </div>
   </div>
+  ${demos.checkout}
+</div><div class="road"></div></section>
+<section id="work" aria-label="Work">
+${project(featured[0])}
+<div class="dare"><div class="wrap"><h2>Go on, try the others</h2><p>${esc(site.workIntro)}</p></div></div>
+${each(featured.slice(1), project)}
 </section>
-<section class="band" id="experience" aria-labelledby="experience-title">
-  <h2 id="experience-title">Experience</h2>
-  <div class="stack">
-${each(site.experience, e => `<article class="job"><h3>${esc(e.role)}, ${esc(e.org)}</h3><p>${dates(e)}, ${esc(e.place)}</p><ul class="ticks">${each(e.points, t => `<li>${esc(t)}</li>`)}</ul></article>`)}
+<section class="record" id="experience" aria-labelledby="experience-title"><div class="wrap">
+  <h2 id="experience-title">Behind the signs</h2>
+  <p class="lead">${esc(site.recordIntro)}</p>
+  <div class="halves">
+    <div><h2>Experience</h2><ul class="rows">
+${each(site.experience, e => row(dates(e), `${esc(e.role)}, ${esc(e.org)}`, esc(e.short)))}
+    </ul></div>
+    <div><h2>Qualifications</h2><ul class="rows">
+${row(dates(degree), esc(degree.title), `${esc(degree.org)}. ${esc(degree.note ?? '')}`)}
+${each(Object.entries(Object.groupBy(site.certifications, c => c.issuer)), ([issuer, list]) => `<li><h3>${esc(issuer)} certification${list.length > 1 ? 's' : ''}</h3><ul class="certs">${each(list, c => `<li>${link(c.url, c.title)} <span>${month(c.earned).replace(/^(\w{3})\w*/, '$1')}</span></li>`)}</ul></li>`)}
+    </ul></div>
+    <div><h2>More projects</h2><ul class="rows">
+${each(site.projects.filter(x => !x.featured), x => row('', link(x.caseStudy?.file ?? x.links[0]?.url, x.title), esc(x.summary)))}
+${each(site.moreProjects, m => row('', link(m.url, m.title), esc(m.text)))}
+    </ul></div>
+    <div><h2>Skills</h2><dl class="rows">${each(site.skills, s => `<div><dt>${esc(s.group)}</dt><dd>${esc(s.items.join(', '))}</dd></div>`)}</dl></div>
   </div>
-</section>
-<section class="band" id="qualifications" aria-labelledby="qualifications-title">
-  <h2 id="qualifications-title">Qualifications</h2>
-  <div class="stack">
-${each(site.education.filter(e => e.onRoster), e => `<article class="job"><h3>${esc(e.title)}</h3><p>${dates(e)}, ${esc(e.org)}</p>${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}</article>`)}
-    <div>
-      <h3>Certifications</h3>
-      <ul class="more">${each(site.certifications, c => `<li><b>${c.url ? `<a href="${esc(c.url)}">${esc(c.title)}</a>` : esc(c.title)}</b><p class="soft">${esc(certLine(c))}</p></li>`)}</ul>
-    </div>
-  </div>
-</section>
-<section class="band" id="skills" aria-labelledby="skills-title">
-  <h2 id="skills-title">Skills</h2>
-  <dl class="skills">${each(site.skills, s => `<div><dt>${esc(s.group)}</dt><dd>${esc(s.items.join(', '))}</dd></div>`)}</dl>
-</section>
-<section class="band" id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Contact</h2>
-  <div>
-    <p>Email <a href="mailto:${p.email}">${p.email}</a>, or find me on <a href="${p.linkedin}">LinkedIn</a> and <a href="${p.github}">GitHub</a>.</p>
-    <p>${esc(site.workRights)}</p>
-    <p class="soft">${esc(site.contactNote)}</p>
+</div></section>
+<section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap">
+  <div class="words">
+    <h2 id="contact-title">Go ahead, say hello</h2>
+    <p>Email <a href="mailto:${p.email}">${p.email}</a>, or find me on <a href="${p.linkedin}">LinkedIn</a> and <a href="${p.github}">GitHub</a>. ${esc(site.workRights)}</p>
+    <p>${esc(site.contactNote)}</p>
     <form id="contact-form" hidden novalidate data-service="${site.form.serviceId}" data-template="${site.form.templateId}" data-key="${site.form.publicKey}" data-email="${p.email}">
       ${field('name', 'from_name', 'Your name', 'autocomplete="name"')}
       ${field('email', 'reply_to', 'Your email', 'type="email" autocomplete="email"')}
@@ -193,30 +166,32 @@ ${each(site.education.filter(e => e.onRoster), e => `<article class="job"><h3>${
       <p class="result" role="status"></p>
     </form>
   </div>
-</section>`,
+  <div class="sign" data-state="go">${paddle}</div>
+</div></section>`,
 });
 
 const study = x => page({
   file: x.caseStudy.file, title: `${x.caseStudy.title} | ${p.name}`, description: x.caseStudy.description,
   data: { '@context': 'https://schema.org', '@type': 'Article', headline: x.caseStudy.title, description: x.caseStudy.description, url: site.url + x.caseStudy.file, dateModified: site.updated, author: { '@type': 'Person', name: p.name, url: site.url } },
-  body: `<article class="prose">
-  <h1>${esc(x.caseStudy.title)}</h1>
-  <p class="soft">Built with ${esc(x.stack.join(', '))}.</p>
-  ${image(x.image).replace(' loading="lazy"', '')}
+  body: `<article>
+<header class="study-top"><div class="wrap"><h1>${esc(x.caseStudy.title)}</h1><p>${esc(x.caseStudy.description)}</p></div></header>
+<div class="road"></div>
+<div class="wrap prose">
 ${each(x.caseStudy.sections, s => `<section><h2>${esc(s.heading)}</h2>
-${each(s.text, t => `<p>${esc(t)}</p>`)}
-${s.steps ? `<ol>${each(s.steps, t => `<li>${esc(t)}</li>`)}</ol>` : ''}${s.list ? `<ul class="ticks">${each(s.list, t => `<li>${esc(t)}</li>`)}</ul>` : ''}</section>`)}
+${paragraphs(s.text)}
+${s.steps ? `<ol>${each(s.steps, t => `<li>${esc(t)}</li>`)}</ol>` : ''}${s.list ? `<ul>${each(s.list, t => `<li>${esc(t)}</li>`)}</ul>` : ''}${s.code ? `<pre class="yaml"><code>${s.code.replace(/</g, '&lt;')}</code></pre>` : ''}
+${paragraphs(s.after)}${s.demo ? `<div class="stage">${demos[s.demo]}</div>` : ''}</section>`)}
   <div class="actions">
     ${each(x.links, l => `<a class="button" href="${esc(l.url)}">${esc(l.label)}</a>`)}
-    <a class="button plain" href="./#projects">See my other projects</a>
+    <a class="button plain" href="./#work">See my other work</a>
   </div>
-</article>`,
+</div></article>`,
 });
 
 // GitHub Pages serves 404.html at any depth, so its links must be absolute.
 const notFound = () => page({
   file: '404.html', title: `Page not found | ${p.name}`, description: 'This page does not exist.', index: false, base: new URL(site.url).pathname,
-  body: `<div class="prose"><h1>There's no page at this address</h1><p>The link may be old or mistyped.</p><div class="actions"><a class="button" href="${new URL(site.url).pathname}">Go to the home page</a></div></div>`,
+  body: `<div class="hero"><div class="wrap"><div class="words"><h1>Stop. No road here.</h1><p>The link may be old or mistyped.</p><div class="actions"><a class="button" href="${new URL(site.url).pathname}">Go to the home page</a></div></div><div class="sign" data-state="stop">${paddle}</div></div><div class="road"></div></div>`,
 });
 
 export const studies = site.projects.filter(x => x.caseStudy);
