@@ -26,6 +26,7 @@ Keep each commit to one change, and say what it does: `feat:` for something visi
 | A certification | `certifications`. Add a public share link as `url`. The tests warn you 180 days before `expires` |
 | What you're looking for | `lookingFor`, `workRights`, `contactNote` and `cvSummary` |
 | What a sign says or does | `scripts/demos.mjs` for the words, `assets/site.js` for the behaviour. Keep them true to the real project |
+| A drawing | `scripts/scenes.mjs`. A project picks one with `scene`; its colours are in `assets/site.css` |
 | Web address | `url`. Links, the sitemap and the 404 page follow it |
 
 This repository is public. Never commit certificates, transcripts, letters, ID numbers, or a phone number or home address.
