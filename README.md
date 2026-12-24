@@ -21,6 +21,7 @@ Keep each commit to one change, and say what it does: `feat:` for something visi
 | To change | Edit |
 | --- | --- |
 | A job | `experience`. Use `"end": null` while you still work there |
+| Take a project off, or bring it back | Add `"hidden": true` to it in `projects` or `moreProjects`, or remove that line. This covers the site and the CV |
 | A project | `projects`. `featured` puts it in the main section, `demo` gives it a sign, and `points` appear on the CV |
 | Study | `education`, newest first |
 | A certification | `certifications`. Add a public share link as `url`. The tests warn you 180 days before `expires` |

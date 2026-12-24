@@ -60,16 +60,17 @@ async function play(name, engine, options, launchOptions) {
       const off = await difference(page, real, flat);
       if (off > .06) throw new Error(`the ${state} sign is drawn wrong (${Math.round(off * 100)}% of it differs)`);
     };
+    const shown = async name => (await page.locator(`[data-demo=${name}]`).count()) > 0; // hidden projects have no sign
     await check('the opening ends on a readable STOP', () => looksLike('checkout', 'stop'));
     await page.locator('.hero input[type=range]').focus();
     await page.keyboard.press('End');
     await check('the full price turns it to a readable GO', () => looksLike('checkout', 'go'));
-    await page.locator('[data-rule=web] button').click();
-    await check('moving the rule up blocks the request', () => looksLike('firewall', 'stop'));
-    for (const rule of ['image', 'root', 'limits']) await page.locator(`[data-demo=deploy] [name=${rule}]`).click();
-    await check('fixing all three lets the container in', () => looksLike('deploy', 'go'));
-    await page.locator('[data-demo=tenants] label').nth(1).click();
-    await check('the restricted role contains the leak', () => looksLike('tenants', 'stop'));
+    if (await shown('firewall')) await page.locator('[data-rule=web] button').click();
+    if (await shown('firewall')) await check('moving the rule up blocks the request', () => looksLike('firewall', 'stop'));
+    if (await shown('deploy')) for (const rule of ['image', 'root', 'limits']) await page.locator(`[data-demo=deploy] [name=${rule}]`).click();
+    if (await shown('deploy')) await check('fixing all three lets the container in', () => looksLike('deploy', 'go'));
+    if (await shown('tenants')) await page.locator('[data-demo=tenants] label').nth(1).click();
+    if (await shown('tenants')) await check('the restricted role contains the leak', () => looksLike('tenants', 'stop'));
     await page.locator('#contact-form button').click();
     await check('an empty form explains three problems', async () => equal(await page.evaluate(() => [...document.querySelectorAll('.error')].filter(e => e.textContent).length), 3));
     await check('nothing is wider than the screen', async () => equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true));

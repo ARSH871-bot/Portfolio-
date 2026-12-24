@@ -1,7 +1,7 @@
 // Makes the CV (PDF) and the social preview image from content/site.json.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, OUT, CV_FILE, OG_FILE, site, esc, dates, certLine } from './build.mjs';
+import { ROOT, OUT, CV_FILE, OG_FILE, projects, site, esc, dates, certLine } from './build.mjs';
 import { launch, serve } from './chrome.mjs';
 import { paddle } from './demos.mjs';
 import { road, scenes } from './scenes.mjs';
@@ -25,7 +25,7 @@ ul{padding-left:12pt;margin-top:1.5pt}.contact{margin:4pt 0 7pt}</style>
 <section><h2>Experience</h2>${list(site.experience, e => `<div><h3>${esc(e.role)}, ${esc(e.org)}</h3><p class="soft">${dates(e, 'present')}, ${esc(e.place)}</p><ul>${list(e.points, t => `<li>${esc(t)}</li>`)}</ul></div>`)}</section>
 <section><h2>Education</h2>${list(site.education, e => `<div><h3>${esc(e.title)}</h3><p class="soft">${esc(e.org)}, ${dates(e, 'present')}</p>${e.note ? `<p>${esc(e.note)}</p>` : ''}</div>`)}</section>
 <section><h2>Certifications</h2>${list(site.certifications, c => `<p><b>${esc(c.title)}</b>, ${esc(certLine(c))}</p>`)}</section>
-<section><h2>Projects</h2>${list(site.projects, x => `<div><h3>${esc(x.title)}</h3><p class="soft">${esc(x.role)} Built with ${esc(x.stack.join(', '))}.</p><p>${esc(x.summary)}</p><ul>${list(x.points, t => `<li>${esc(t)}</li>`)}</ul>${x.links[0] ? `<p><a href="${x.links[0].url}">${short(x.links[0].url)}</a></p>` : ''}</div>`)}</section>
+<section><h2>Projects</h2>${list(projects, x => `<div><h3>${esc(x.title)}</h3><p class="soft">${esc(x.role)} Built with ${esc(x.stack.join(', '))}.</p><p>${esc(x.summary)}</p><ul>${list(x.points, t => `<li>${esc(t)}</li>`)}</ul>${x.links[0] ? `<p><a href="${x.links[0].url}">${short(x.links[0].url)}</a></p>` : ''}</div>`)}</section>
 <section><h2>Skills</h2>${list(site.skills, s => `<p><b>${esc(s.group)}:</b> ${esc(s.items.join(', '))}</p>`)}</section>
 <section><h2>References</h2><p>${esc(site.cvReferences)}</p></section></html>`;
 

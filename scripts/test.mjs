@@ -55,6 +55,8 @@ const home = server.origin + base;
 const fill = `for (const [n, v] of [['from_name', 'Jane Smith'], ['reply_to', 'jane@company.co.nz'], ['message', 'Hello Arsh']]) document.forms[0].elements[n].value = v;`;
 const send = `document.forms[0].requestSubmit(); new Promise(r => { const t = setInterval(() => { if (document.querySelector('.result').textContent) { clearInterval(t); r(); } }, 30); setTimeout(r, 5000); }).then(() => ({ result: document.querySelector('.result').textContent, message: document.forms[0].elements.message.value, disabled: document.forms[0].querySelector('button').disabled }))`;
 const sign = (t, name) => t.evaluate(`(s => [s.dataset.state, s.querySelector('.verdict b').textContent])(document.querySelector('[data-demo=${name}]'))`);
+// A sign is tested only while its project is on the site.
+const shown = name => { const on = read('index.html').includes(`data-demo="${name}"`); if (!on) console.log(`Not on the site, so not tested: ${name} sign`); return on; };
 const jobs = [];
 for (const page of PAGES) for (const dark of [false, true]) jobs.push(test(`${page} ${dark ? 'dark' : 'light'}: accessible, no errors, nothing loaded from other sites`, async () => {
   const t = await chrome.open(home + page, { dark });
@@ -98,7 +100,7 @@ jobs.push(
     await t.press('ArrowLeft', 37);
     equal(await sign(t, 'checkout'), ['stop', 'Nice try.'], 'at $119');
   }),
-  test('firewall sign: the first matching rule decides, in every order', async () => {
+  shown('firewall') && test('firewall sign: the first matching rule decides, in every order', async () => {
     const t = await chrome.open(home);
     const click = rule => t.evaluate(`document.querySelector('[data-rule=${rule}] button').click()`);
     equal(await sign(t, 'firewall'), ['go', 'It got through.'], 'start');
@@ -110,7 +112,7 @@ jobs.push(
     await click('all'); await click('all');
     equal(await sign(t, 'firewall'), ['go', 'It got through.'], 'allow back on top');
   }),
-  test('deploy sign: every rule must be met', async () => {
+  shown('deploy') && test('deploy sign: every rule must be met', async () => {
     const t = await chrome.open(home);
     const flip = name => t.evaluate(`document.querySelector('[data-demo=deploy] [name=${name}]').click()`);
     await flip('image'); await flip('limits');
@@ -118,7 +120,7 @@ jobs.push(
     await flip('root');
     equal(await sign(t, 'deploy'), ['go', 'Deployed.'], 'all three');
   }),
-  test('tenants sign: the restricted role hides other customers', async () => {
+  shown('tenants') && test('tenants sign: the restricted role hides other customers', async () => {
     const t = await chrome.open(home);
     const rows = `[...document.querySelectorAll('[data-demo=tenants] tbody tr')].filter(r => r.offsetHeight).length`;
     equal([await sign(t, 'tenants'), await t.evaluate(rows)], [['go', 'Everything leaked.'], 4], 'superuser');

@@ -216,6 +216,7 @@
     {
       "id": "netwise",
       "title": "Netwise",
+      "hidden": true,
       "role": "Team of four. I own access-control analysis and the shared pipeline, and I'm Scrum Master.",
       "summary": "Reads router and firewall config files offline, finds security mistakes, and explains them in plain English. Still in development.",
       "points": [
@@ -297,6 +298,7 @@
     {
       "id": "eks",
       "title": "EKS policy platform",
+      "hidden": true,
       "featured": true,
       "demo": "deploy",
       "role": "Solo project.",
@@ -327,6 +329,7 @@
     {
       "id": "quizforge",
       "title": "QuizForge",
+      "hidden": true,
       "role": "Solo project.",
       "summary": "A quiz engine where players enter a tournament in their own time and the results feed a leaderboard. Not launched yet.",
       "points": [
@@ -403,6 +406,7 @@
     {
       "id": "cp-ryzen",
       "title": "CP Ryzen",
+      "hidden": true,
       "role": "Team project. I made most of the commits.",
       "summary": "A Windows desktop app for managing customers, orders and shipments.",
       "points": [
@@ -466,11 +470,13 @@
   "moreProjects": [
     {
       "title": "Delivery platform for the OpenTelemetry shop",
+      "hidden": true,
       "url": "https://github.com/ARSH871-bot/devopsbyarsh-shop",
       "text": "The shop is an open-source demo by other people. The build pipeline, Kubernetes setup and image signing around it are mine."
     },
     {
       "title": "RepairTrack",
+      "hidden": true,
       "url": "https://github.com/ARSH871-bot/RepairTrack",
       "text": "Coursework: a repair tracker in React and TypeScript that still shows a customer's status offline."
     }

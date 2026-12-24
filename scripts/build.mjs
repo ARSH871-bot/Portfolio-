@@ -11,6 +11,9 @@ export const CV_FILE = 'Arsh-Vhora-CV.pdf';
 export const OG_FILE = 'og-image.png';
 export const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8'));
 const p = site.person;
+// "hidden": true keeps a project's words in the file but off the site and the CV.
+export const projects = site.projects.filter(x => !x.hidden);
+const moreProjects = site.moreProjects.filter(x => !x.hidden);
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replaceAll("'", '’');
 const each = (list, fn) => (list ?? []).map(fn).join('\n');
@@ -101,7 +104,10 @@ const field = (id, name, label, attrs, tag = 'input') => `<div>
 </div>`;
 
 const degree = site.education[0];
-const featured = site.projects.filter(x => x.featured);
+const featured = projects.filter(x => x.featured);
+const others = projects.filter(x => !x.featured);
+const hasMore = others.length + moreProjects.length > 0;
+const skills = `<h2>Skills</h2><dl class="rows">${each(site.skills, s => `<div><dt>${esc(s.group)}</dt><dd>${esc(s.items.join(', '))}</dd></div>`)}</dl>`;
 const home = () => page({
   file: 'index.html',
   title: `${p.name}, ${p.jobTitle.toLowerCase()} in Auckland`,
@@ -132,8 +138,8 @@ const home = () => page({
 </div>${scenes.harbour}${road}</section>
 <section id="work" aria-label="Work">
 ${project(featured[0])}
-<div class="dare bridge-time"><div class="wrap"><h2>Go on, try the others</h2><p>${esc(site.workIntro)}</p></div></div>
-${each(featured.slice(1), project)}
+${featured.length > 1 ? `<div class="dare ${featured[1].scene}-time"><div class="wrap"><h2>Go on, try the others</h2><p>${esc(site.workIntro)}</p></div></div>
+${each(featured.slice(1), project)}` : ''}
 </section>
 <section class="record" id="experience" aria-labelledby="experience-title"><div class="wrap">
   <h2 id="experience-title">Behind the signs</h2>
@@ -145,12 +151,12 @@ ${each(site.experience, e => row(dates(e), `${esc(e.role)}, ${esc(e.org)}`, esc(
     <div><h2>Qualifications</h2><ul class="rows">
 ${row(dates(degree), esc(degree.title), `${esc(degree.org)}. ${esc(degree.note ?? '')}`)}
 ${each(Object.entries(Object.groupBy(site.certifications, c => c.issuer)), ([issuer, list]) => `<li><h3>${esc(issuer)} certification${list.length > 1 ? 's' : ''}</h3><ul class="certs">${each(list, c => `<li>${link(c.url, c.title)} <span>${month(c.earned).replace(/^(\w{3})\w*/, '$1')}</span></li>`)}</ul></li>`)}
+    </ul>${hasMore ? '' : skills}</div>
+    ${hasMore ? `<div><h2>More projects</h2><ul class="rows">
+${each(others, x => row('', link(x.caseStudy?.file ?? x.links[0]?.url, x.title), esc(x.summary)))}
+${each(moreProjects, m => row('', link(m.url, m.title), esc(m.text)))}
     </ul></div>
-    <div><h2>More projects</h2><ul class="rows">
-${each(site.projects.filter(x => !x.featured), x => row('', link(x.caseStudy?.file ?? x.links[0]?.url, x.title), esc(x.summary)))}
-${each(site.moreProjects, m => row('', link(m.url, m.title), esc(m.text)))}
-    </ul></div>
-    <div><h2>Skills</h2><dl class="rows">${each(site.skills, s => `<div><dt>${esc(s.group)}</dt><dd>${esc(s.items.join(', '))}</dd></div>`)}</dl></div>
+    <div>${skills}</div>` : ''}
   </div>
 </div>${scenes.city}${road}</section>
 <section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap">
@@ -194,7 +200,7 @@ const notFound = () => page({
   body: `<div class="hero"><div class="wrap"><div class="words"><h1>Stop. No road here.</h1><p>The link may be old or mistyped.</p><div class="actions"><a class="button" href="${new URL(site.url).pathname}">Go to the home page</a></div></div><div class="sign" data-state="stop">${paddle}</div></div>${scenes.harbour}${road}</div>`,
 });
 
-export const studies = site.projects.filter(x => x.caseStudy);
+export const studies = projects.filter(x => x.caseStudy);
 export const PAGES = ['index.html', ...studies.map(x => x.caseStudy.file), '404.html'];
 
 const outputs = {
