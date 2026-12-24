@@ -48,7 +48,7 @@ export async function launch() {
     socket.send(JSON.stringify({ id: n, method, params, sessionId }));
   });
 
-  async function open(url, { width = 1280, height = 800, mobile = false, dark = false, reduce = true, mock } = {}) {
+  async function open(url, { width = 1280, height = 800, mobile = false, dark = false, reduce = true, mock, before } = {}) {
     const { targetId } = await call('Target.createTarget', { url: 'about:blank', newWindow: true }); // background tabs are never painted
     const { sessionId } = await call('Target.attachToTarget', { targetId, flatten: true });
     const send = (m, params) => call(m, params, sessionId);
@@ -71,6 +71,7 @@ export async function launch() {
     if (mock) await send('Fetch.enable', { patterns: [{ urlPattern: '*api.emailjs.com*' }] });
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }, { name: 'prefers-reduced-motion', value: reduce ? 'reduce' : 'no-preference' }] });
+    if (before) await send('Page.addScriptToEvaluateOnNewDocument', { source: before });
     await send('Page.navigate', { url });
     await ready;
     const evaluate = async expression => {
